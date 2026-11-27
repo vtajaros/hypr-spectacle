@@ -51,6 +51,7 @@ target_sources(spectacle PRIVATE
     PlasmaVersion.cpp
     Platforms/ImagePlatform.cpp
     Platforms/ImagePlatformKWin.cpp
+    Platforms/ImagePlatformHyprland.cpp
     Platforms/PlatformLoader.cpp
     Platforms/PlatformNull.cpp
     Platforms/screencasting.cpp

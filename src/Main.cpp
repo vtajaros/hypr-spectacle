@@ -7,6 +7,7 @@
 
 #include "Config.h"
 #include "ImagePlatformKWin.h"
+#include "ImagePlatformHyprland.h"
 #include "ShortcutActions.h"
 #include "SpectacleCore.h"
 #include "CommandLineOptions.h"
@@ -67,7 +68,7 @@ int main(int argc, char **argv)
     // BUG: https://bugs.kde.org/show_bug.cgi?id=451842
     // We currently don't support desktop environments besides KDE Plasma on Wayland
     // because we have to rely on KWin's DBus API.
-    if (KWindowSystem::isPlatformWayland() && !ImagePlatformKWin::isAvailable()) {
+    if (KWindowSystem::isPlatformWayland() && !ImagePlatformKWin::isAvailable() && !ImagePlatformHyprland::isAvailable()) {
         auto message = i18n("On Wayland, Spectacle requires KDE Plasma's KWin compositor, which does not seem to be available. Use Spectacle on KDE Plasma, or use a different screenshot tool.");
         qWarning().noquote() << message;
         if (commandLineParser.isSet(CommandLineOptions::self()->background)

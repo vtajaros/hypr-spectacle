@@ -8,6 +8,7 @@
 #include "Config.h"
 
 #include "ImagePlatformKWin.h"
+#include "ImagePlatformHyprland.h"
 #include "PlatformNull.h"
 #include "VideoPlatformWayland.h"
 
@@ -30,6 +31,8 @@ ImagePlatformPtr getForcedImagePlatform()
 
     if (platformName == ImagePlatformKWin::staticMetaObject.className()) {
         return std::make_unique<ImagePlatformKWin>();
+    } else if (platformName == ImagePlatformHyprland::staticMetaObject.className()) {
+        return std::make_unique<ImagePlatformHyprland>();
 #if WITH_X11
     } else if (platformName == ImagePlatformXcb::staticMetaObject.className()) {
         return std::make_unique<ImagePlatformXcb>();
@@ -57,6 +60,8 @@ ImagePlatformPtr loadImagePlatform()
 
     if (ImagePlatformKWin::isAvailable()) {
         return std::make_unique<ImagePlatformKWin>();
+    } else if (ImagePlatformHyprland::isAvailable()) {
+        return std::make_unique<ImagePlatformHyprland>();
     }
 #if WITH_X11
     else if (isReallyX11) {
@@ -92,7 +97,10 @@ VideoPlatformPtr loadVideoPlatform()
         return platform;
     }
     if (KWindowSystem::isPlatformWayland()) {
-        return std::make_unique<VideoPlatformWayland>();
+        if (ImagePlatformKWin::isAvailable()) {
+            return std::make_unique<VideoPlatformWayland>();
+        }
+        return std::make_unique<VideoPlatformNull>(i18nc("@info", "Screen recording is not available on this compositor yet."));
     }
 #if WITH_X11
     if (KWindowSystem::isPlatformX11()) {
