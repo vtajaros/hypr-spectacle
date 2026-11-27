@@ -10,6 +10,7 @@
 #include "ImagePlatformKWin.h"
 #include "ImagePlatformHyprland.h"
 #include "PlatformNull.h"
+#include "VideoPlatformHyprland.h"
 #include "VideoPlatformWayland.h"
 
 #if WITH_X11
@@ -82,6 +83,8 @@ VideoPlatformPtr getForcedVideoPlatform()
 
     if (platformName == VideoPlatformWayland::staticMetaObject.className()) {
         return std::make_unique<VideoPlatformWayland>();
+    } else if (platformName == VideoPlatformHyprland::staticMetaObject.className()) {
+        return std::make_unique<VideoPlatformHyprland>();
     } else if (platformName == VideoPlatformNull::staticMetaObject.className()) {
         return std::make_unique<VideoPlatformNull>();
     } else if (!platformName.isEmpty()) {
@@ -99,6 +102,12 @@ VideoPlatformPtr loadVideoPlatform()
     if (KWindowSystem::isPlatformWayland()) {
         if (ImagePlatformKWin::isAvailable()) {
             return std::make_unique<VideoPlatformWayland>();
+        }
+        if (VideoPlatformHyprland::isAvailable()) {
+            return std::make_unique<VideoPlatformHyprland>();
+        }
+        if (ImagePlatformHyprland::isAvailable()) {
+            return std::make_unique<VideoPlatformNull>(i18nc("@info", "Install wf-recorder to enable screen recording on Hyprland."));
         }
         return std::make_unique<VideoPlatformNull>(i18nc("@info", "Screen recording is not available on this compositor yet."));
     }

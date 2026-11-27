@@ -13,7 +13,10 @@
 #include <QRectF>
 #include <QString>
 
+#include <functional>
 #include <optional>
+
+class QJsonDocument;
 
 /**
  * The ImagePlatformHyprland class uses hyprctl and grim to capture screenshots
@@ -38,6 +41,7 @@ public Q_SLOTS:
 
 private:
     struct MonitorInfo {
+        int id = -1;
         QString name;
         int x = 0;
         int y = 0;
@@ -45,6 +49,7 @@ private:
         int height = 0;
         double scale = 1.0;
         int transform = 0;
+        int activeWorkspaceId = -1;
         bool focused = false;
 
         QRectF logicalRect() const;
@@ -58,10 +63,15 @@ private:
     class ActiveGrab;
 
     static std::optional<QList<MonitorInfo>> parseMonitorsJson(const QByteArray &jsonData, QString *errorMessage = nullptr);
+    static const MonitorInfo &monitorForPoint(const QList<MonitorInfo> &monitors, const QPointF &point);
     static QImage composeImages(const QList<MonitorCapture> &captures);
+    static QImage scaleCompositeToLogical(const QImage &image);
 
+    void runHyprctlJson(ActiveGrab *grab, const QStringList &args, std::function<void(const QJsonDocument &)> onSuccess);
     void startMonitorQuery(GrabMode grabMode, bool includePointer);
+    void handleMonitorsReady(const QList<MonitorInfo> &monitors);
     void startMonitorCaptures(const QList<MonitorInfo> &monitors);
+    void startGeometryCapture(const QRectF &logicalRect, double scale, const QString &screenName, const QString &windowTitle);
     void finishGrabSuccess(const QImage &image);
     void finishGrabFailure(const QString &message);
     void abortActiveGrab();

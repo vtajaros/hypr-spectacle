@@ -251,7 +251,7 @@ void ExportMenu::createOcrLanguageSubmenu()
 
     auto ocrManager = OcrManager::instance();
 
-    if (!ocrManager || !ocrManager->isAvailable()) {
+    if (!ocrManager) {
         return;
     }
 
@@ -259,9 +259,7 @@ void ExportMenu::createOcrLanguageSubmenu()
     m_ocrLanguageMenu->setIcon(QIcon::fromTheme(u"document-scan"_s));
 
     // Keep the submenu in sync with OCR status changes
-    if (ocrManager) {
-        connect(ocrManager, &OcrManager::statusChanged, this, &ExportMenu::buildOcrLanguageSubmenu);
-    }
+    connect(ocrManager, &OcrManager::statusChanged, this, &ExportMenu::buildOcrLanguageSubmenu);
 
     if (auto settings = Settings::self()) {
         connect(settings, &Settings::ocrLanguagesChanged, this, &ExportMenu::buildOcrLanguageSubmenu);
@@ -289,6 +287,9 @@ void ExportMenu::buildOcrLanguageSubmenu()
     m_ocrLanguageMenu->clear();
 
     auto ocrManager = OcrManager::instance();
+    if (menuAction) {
+        menuAction->setVisible(ocrManager && ocrManager->isAvailable());
+    }
 
     if (!ocrManager) {
         QAction *action = m_ocrLanguageMenu->addAction(i18n("OCR engine is not available."));

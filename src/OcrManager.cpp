@@ -15,11 +15,14 @@
 #include <QFile>
 #include <QLocale>
 #include <QMetaObject>
+#include <QMimeData>
+#include <QProcess>
 #include <QStandardPaths>
 #include <QStringList>
 #include <QThread>
 
 #include <KLocalizedString>
+#include <KSystemClipboard>
 
 #include <algorithm>
 
@@ -90,6 +93,7 @@ OcrManager *OcrManager::instance()
 
 void OcrManager::handleInitializationComplete(bool success, const QStringList &availableLanguages, const QStringList &activeLanguages)
 {
+    const bool availabilityChanged = (m_available != success);
     m_available = success;
 
     for (const QString &language : availableLanguages) {
@@ -117,7 +121,11 @@ void OcrManager::handleInitializationComplete(bool success, const QStringList &a
         Settings::self()->save();
     }
 
-    setStatus(OcrStatus::Ready);
+    if (m_status != OcrStatus::Ready) {
+        setStatus(OcrStatus::Ready);
+    } else if (availabilityChanged) {
+        Q_EMIT statusChanged(m_status);
+    }
 
     qCDebug(SPECTACLE_LOG) << "OCR worker initialized with:" << m_activeLanguages;
 }
@@ -278,7 +286,30 @@ void OcrManager::handleRecognitionComplete(const QString &text, const QStringLis
         setStatus(OcrStatus::Ready);
 
         if (!text.isEmpty()) {
-            QApplication::clipboard()->setText(text);
+            bool copied = false;
+            if (qEnvironmentVariableIsSet("HYPRLAND_INSTANCE_SIGNATURE")) {
+                const QString wlCopy = QStandardPaths::findExecutable(u"wl-copy"_s);
+                if (!wlCopy.isEmpty()) {
+                    auto *process = new QProcess(this);
+                    process->setStandardOutputFile(QProcess::nullDevice());
+                    process->setStandardErrorFile(QProcess::nullDevice());
+                    connect(process, &QProcess::finished, process, &QObject::deleteLater);
+                    connect(process, &QProcess::errorOccurred, process, &QObject::deleteLater);
+                    process->start(wlCopy, {});
+                    if (process->waitForStarted(1000)) {
+                        process->write(text.toUtf8());
+                        process->closeWriteChannel();
+                        copied = true;
+                    } else {
+                        qCWarning(SPECTACLE_LOG) << "Failed to start wl-copy, falling back to KSystemClipboard";
+                    }
+                }
+            }
+            if (!copied) {
+                auto *data = new QMimeData();
+                data->setText(text);
+                KSystemClipboard::instance()->setMimeData(data, QClipboard::Clipboard);
+            }
         }
 
         Q_EMIT textRecognized(text, m_activeLanguages, true);

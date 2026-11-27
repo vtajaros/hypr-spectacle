@@ -11,6 +11,7 @@
 #include "SpectacleCore.h"
 #include "ExportManager.h"
 #include "SaveOptionsUtils.h"
+#include "VideoAudioSourceComboBox.h"
 #include "VideoFormatComboBox.h"
 #include "VideoFormatModel.h"
 #include "ui_VideoSaveOptions.h"
@@ -37,6 +38,11 @@ VideoSaveOptionsPage::VideoSaveOptionsPage(QWidget *parent)
     m_videoFormatModel = std::make_unique<VideoFormatModel>();
     m_videoFormatComboBox = std::make_unique<VideoFormatComboBox>(m_videoFormatModel.get(), this);
     m_ui->saveLayout->addWidget(m_videoFormatComboBox.get());
+
+    m_videoAudioSourceComboBox = std::make_unique<VideoAudioSourceComboBox>(this);
+    m_videoAudioSourceComboBox->setToolTip(
+        i18nc("@info:tooltip", "Audio source for screen recording. Note: on Hyprland, window recording captures the window's starting position."));
+    m_ui->audioSourceLayout->addWidget(m_videoAudioSourceComboBox.get());
 
     // Auto select the correct format if the user types an extension in the filename template.
     connect(m_ui->kcfg_videoFilenameTemplate, &QLineEdit::textEdited, this, [this](const QString &text) {

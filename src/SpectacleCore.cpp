@@ -22,6 +22,7 @@
 #if WITH_X11
 #include "Platforms/ImagePlatformXcb.h"
 #endif
+#include "Platforms/ImagePlatformHyprland.h"
 #include "Platforms/PlatformLoader.h"
 #include "RecordingModeModel.h"
 #include "ShortcutActions.h"
@@ -149,6 +150,7 @@ SpectacleCore::SpectacleCore(QObject *parent)
                     using namespace LayerShellQt;
                     window->setCloseOnDismissed(true);
                     window->setLayer(Window::LayerOverlay);
+                    window->setScope(u"spectacle-region"_s);
                     auto anchors = Window::Anchors::fromInt(Window::AnchorTop | Window::AnchorBottom | Window::AnchorLeft | Window::AnchorRight);
                     window->setAnchors(anchors);
                     // -1 means this window should not make way for other surfaces such as panels.
@@ -176,14 +178,18 @@ SpectacleCore::SpectacleCore(QObject *parent)
                 if (Settings::closeAfterOcr()) {
                     exportActions.setFlag(ExportManager::Action::Save, false);
                     exportActions.setFlag(ExportManager::Action::CopyPath, false);
+                    if (!m_eventLoopLocker) {
+                        m_eventLoopLocker = std::make_unique<QEventLoopLocker>();
+                    }
                     m_quitAfterOcr = true;
                 }
                 exportActions.setFlag(ExportManager::Action::CopyImage, false);
                 m_ocrExportInProgress = false;
             }
-            const bool willQuit = exportActions.testAnyFlags(ExportManager::AnyAction) //
-                && exportActions.testFlag(ExportManager::UserAction) //
-                && Settings::quitAfterSaveCopyExport();
+            const bool willQuit = m_quitAfterOcr
+                || (exportActions.testAnyFlags(ExportManager::AnyAction) //
+                    && exportActions.testFlag(ExportManager::UserAction) //
+                    && Settings::quitAfterSaveCopyExport());
             m_returnToViewer &= !willQuit;
             showViewerIfGuiMode();
             SpectacleWindow::setTitleForAll(SpectacleWindow::Unsaved);
@@ -583,13 +589,44 @@ SpectacleCore::SpectacleCore(QObject *parent)
     connect(exportManager, &ExportManager::qrCodeScanned, this, onQRCodeScanned);
 
     auto onOcrTextRecognized = [this](const QString &text, const QStringList &languageCodes, bool success) {
+        auto sendStatusNotification = [this](const QString &title, const QString &body) {
+            if (!m_eventLoopLocker) {
+                m_eventLoopLocker = std::make_unique<QEventLoopLocker>();
+            }
+            auto notification = new KNotification(u"ocrTextExtracted"_s, KNotification::CloseOnTimeout, nullptr);
+            notification->setTitle(title);
+            notification->setText(body);
+            notification->setIconName(u"document-scan"_s);
+            notifications.append(notification);
+
+            auto onExpired = [this, notification] {
+                notifications.removeOne(static_cast<KNotification *>(notification));
+                if (notifications.empty() && m_eventLoopLocker) {
+                    QTimer::singleShot(250, this, [this] {
+                        m_eventLoopLocker.reset();
+                    });
+                }
+            };
+            connect(notification, &QObject::destroyed, this, onExpired);
+            QTimer::singleShot(10000, notification, onExpired);
+            notification->sendEvent();
+        };
+
         if (!success) {
             InlineMessageModel::instance()->push(InlineMessageModel::Error, i18nc("@info", "Text extraction failed"));
+            if (m_quitAfterOcr) {
+                m_quitAfterOcr = false;
+                sendStatusNotification(i18nc("@info:notification title", "Text Extraction"), i18nc("@info", "Text extraction failed"));
+            }
             return;
         }
 
         if (text.isEmpty()) {
             InlineMessageModel::instance()->push(InlineMessageModel::Copied, i18nc("@info", "No text found in the image"));
+            if (m_quitAfterOcr) {
+                m_quitAfterOcr = false;
+                sendStatusNotification(i18nc("@info:notification title", "Text Extraction"), i18nc("@info", "No text found in the image"));
+            }
             return;
         }
 
@@ -770,9 +807,16 @@ bool SpectacleCore::startOcrExtraction(const QString &languageCode)
         auto selectionEditor = SelectionEditor::instance();
         auto inlineMessages = InlineMessageModel::instance();
 
+        const bool acquiredLocker = Settings::closeAfterOcr() && !m_eventLoopLocker;
+        if (acquiredLocker) {
+            m_eventLoopLocker = std::make_unique<QEventLoopLocker>();
+        }
         m_ocrExportInProgress = true;
         if (!selectionEditor->acceptSelection(ExportManager::UserAction)) {
             m_ocrExportInProgress = false;
+            if (acquiredLocker && notifications.empty()) {
+                m_eventLoopLocker.reset();
+            }
             inlineMessages->push(InlineMessageModel::Error, i18nc("@info", "Please select a region before extracting text"));
             return false;
         }
@@ -796,12 +840,24 @@ bool SpectacleCore::performOcrExtraction(const QString &languageCode)
 
     if (!ocrManager->isAvailable()) {
         inlineMessages->push(InlineMessageModel::Error, i18nc("@info", "OCR is not available."));
+        if (m_quitAfterOcr) {
+            m_quitAfterOcr = false;
+            if (notifications.empty() && m_eventLoopLocker) {
+                m_eventLoopLocker.reset();
+            }
+        }
         return false;
     }
 
     const QImage image = m_annotationDocument->renderToImage();
     if (image.isNull()) {
         inlineMessages->push(InlineMessageModel::Error, i18nc("@info", "No screenshot available."));
+        if (m_quitAfterOcr) {
+            m_quitAfterOcr = false;
+            if (notifications.empty() && m_eventLoopLocker) {
+                m_eventLoopLocker.reset();
+            }
+        }
         return false;
     }
 
@@ -915,6 +971,12 @@ void SpectacleCore::activate(const QStringList &arguments, const QString &workin
         if (m_cliOptions[i]) {
             --optionsToCheck;
         }
+    }
+
+    if (m_cliOptions[Option::StopRecording]) {
+        // An active recording is already handled at the top of activate().
+        Q_EMIT allDone();
+        return;
     }
 
     // Determine start mode
@@ -1512,6 +1574,22 @@ void SpectacleCore::initCaptureWindows(CaptureWindow::Mode mode)
             continue;
         }
         m_captureWindows.emplace_back(CaptureWindow::makeUnique(mode, screen, engine));
+        auto *captureWindow = m_captureWindows.back().get();
+        if (qobject_cast<ImagePlatformHyprland *>(m_imagePlatform.get())) {
+            captureWindow->destroy();
+            if (auto *layerWindow = LayerShellQt::Window::get(captureWindow)) {
+                using namespace LayerShellQt;
+                layerWindow->setCloseOnDismissed(true);
+                layerWindow->setLayer(Window::LayerOverlay);
+                layerWindow->setScope(u"spectacle-region"_s);
+                const auto anchors = Window::Anchors::fromInt(
+                    Window::AnchorTop | Window::AnchorBottom | Window::AnchorLeft | Window::AnchorRight);
+                layerWindow->setAnchors(anchors);
+                layerWindow->setExclusiveZone(-1);
+                layerWindow->setKeyboardInteractivity(Window::KeyboardInteractivityExclusive);
+                layerWindow->setScreen(captureWindow->screenToFollow());
+            }
+        }
     }
 }
 
@@ -1548,14 +1626,14 @@ void SpectacleCore::startRecording(VideoPlatform::RecordingMode mode, bool withP
     if (m_videoPlatform->isRecording() || mode == VideoPlatform::NoRecordingModes) {
         return;
     }
-    const bool hasCaptureWindows = !CaptureWindow::instances().empty();
-    if (hasCaptureWindows && mode != VideoPlatform::Region && !m_recordingEventLoopLocker) {
+    const bool hasAnyWindows = !SpectacleWindow::instances().empty();
+    if (mode != VideoPlatform::Region && !m_recordingEventLoopLocker) {
         m_recordingEventLoopLocker = std::make_unique<QEventLoopLocker>();
     }
-    if (hasCaptureWindows) {
+    if (hasAnyWindows) {
         SpectacleWindow::setVisibilityForAll(QWindow::Hidden);
         if (mode != VideoPlatform::Region) {
-            m_returnToViewer = true;
+            m_returnToViewer = m_startMode == StartMode::Gui;
         }
     }
     m_lastRecordingMode = mode;
@@ -1566,7 +1644,9 @@ void SpectacleCore::startRecording(VideoPlatform::RecordingMode mode, bool withP
 
 void SpectacleCore::finishRecording()
 {
-    Q_ASSERT(m_videoPlatform->isRecording());
+    if (!m_videoPlatform->isRecording() && m_videoPlatform->recordingState() != VideoPlatform::RecordingState::Rendering) {
+        return;
+    }
     m_videoPlatform->finishRecording();
 }
 

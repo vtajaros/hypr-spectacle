@@ -47,6 +47,10 @@ struct CommandLineOptions {
              "- w, window"),
         u"mode"_s,
     };
+    const QCommandLineOption stopRecording = {
+        {u"stop-recording"_s},
+        i18n("Stop any active screen recording"),
+    };
     const QCommandLineOption launchOnly = {
         {u"l"_s, u"launchonly"_s},
         i18n("Launch Spectacle without taking a screenshot")
@@ -110,8 +114,8 @@ struct CommandLineOptions {
     const QCommandLineOption releaseCapture = {{u"k"_s, u"release-capture"_s}, i18n("Accept region selection on click-and-release")};
 
     const QList<QCommandLineOption> allOptions = {
-        fullscreen, scaled, current,   activeWindow, windowUnderCursor, region,      record,  launchOnly,   gui,      background,   dbus,           noNotify,
-        output,     delay,  copyImage, copyPath,     onClick,           newInstance, pointer, noDecoration, noShadow, editExisting, releaseCapture,
+        fullscreen, scaled, current,   activeWindow, windowUnderCursor, region,      record,  stopRecording, launchOnly,   gui,      background,   dbus,           noNotify,
+        output,     delay,  copyImage, copyPath,     onClick,           newInstance, pointer, noDecoration,  noShadow,     editExisting, releaseCapture,
     };
 
     // Keep order in sync with allOptions
@@ -123,6 +127,7 @@ struct CommandLineOptions {
         WindowUnderCursor,
         Region,
         Record,
+        StopRecording,
         LaunchOnly,
         Gui,
         Background,

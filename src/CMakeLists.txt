@@ -40,6 +40,7 @@ target_sources(spectacle PRIVATE
     Gui/SettingsDialog/OcrLanguageSelector.cpp
     Gui/SettingsDialog/SettingsDialog.cpp
     Gui/SettingsDialog/ShortcutsOptionsPage.cpp
+    Gui/SettingsDialog/VideoAudioSourceComboBox.cpp
     Gui/SettingsDialog/VideoFormatComboBox.cpp
     Gui/SettingsDialog/VideoSaveOptionsPage.cpp
     Gui/SmartSpinBox.cpp
@@ -56,6 +57,7 @@ target_sources(spectacle PRIVATE
     Platforms/PlatformNull.cpp
     Platforms/screencasting.cpp
     Platforms/VideoPlatform.cpp
+    Platforms/VideoPlatformHyprland.cpp
     Platforms/VideoPlatformWayland.cpp
     RecordingModeModel.cpp
     ShortcutActions.cpp

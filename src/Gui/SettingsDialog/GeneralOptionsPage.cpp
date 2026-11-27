@@ -42,10 +42,13 @@ GeneralOptionsPage::GeneralOptionsPage(QWidget *parent)
     connect(m_ocrLanguageSelector, &OcrLanguageSelector::selectedLanguagesChanged, this, &GeneralOptionsPage::ocrLanguageChanged);
 
     if (OcrManager *ocrManager = OcrManager::instance()) {
-        auto updateProcessingUiState = [this](OcrManager::OcrStatus status) {
+        auto updateProcessingUiState = [this, ocrManager](OcrManager::OcrStatus status) {
             const bool busy = status == OcrManager::OcrStatus::Processing;
             m_ui->ocrLanguageLabel->setEnabled(!busy);
             m_ui->ocrLanguageScrollArea->setEnabled(!busy);
+            if (ocrManager->isAvailable() && !m_ui->ocrLanguageLabel->isVisible()) {
+                refreshOcrLanguageSettings(true);
+            }
         };
 
         connect(ocrManager, &OcrManager::statusChanged, this, updateProcessingUiState);
