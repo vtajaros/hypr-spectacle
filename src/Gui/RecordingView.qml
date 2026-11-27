@@ -169,7 +169,7 @@ FocusScope {
                 }
             }
         }
-        layer.enabled: true // makes opacity animations look better
+        layer.enabled: opacity > 0 && opacity < 1 // only use offscreen layer during opacity animation to keep fractional-DPR text crisp
         state: "normal"
         states: [
             State {

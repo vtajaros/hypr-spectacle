@@ -493,9 +493,9 @@ MouseArea {
             property bool rememberPosition: false
             property alias dragging: mtbDragHandler.active
             Binding on x {
-                value: Math.max(root.viewportRect.x + mainToolBar.leftPadding, // min value
+                value: dprRound(Math.max(root.viewportRect.x + mainToolBar.leftPadding, // min value
                         Math.min(dprRound(root.viewportRect.x + (root.width - mainToolBar.width) / 2),
-                                root.viewportRect.x + root.width - mainToolBar.width - mainToolBar.rightPadding)) // max value
+                                root.viewportRect.x + root.width - mainToolBar.width - mainToolBar.rightPadding))) // max value
                 when: screensRectItem.allowToolbars && !mainToolBar.rememberPosition
                 restoreMode: Binding.RestoreNone
             }
@@ -516,7 +516,7 @@ MouseArea {
                     easing.type: Easing.OutCubic
                 }
             }
-            layer.enabled: true // improves the visuals of the opacity animation
+            layer.enabled: opacity > 0 && opacity < 1 // only use offscreen layer during opacity animation to keep fractional-DPR text crisp
             focusPolicy: Qt.NoFocus
             contentItem: ButtonGrid {
                 spacing: parent.spacing
@@ -731,12 +731,12 @@ MouseArea {
                     value: {
                         const v = SelectionEditor.selection.empty ? (root.width - annotationsToolBar.width) / 2 + root.viewportRect.x
                                                     : SelectionEditor.selection.horizontalCenter - annotationsToolBar.width / 2
-                        return screensRectItem.constrainToRect(
+                        return dprRound(screensRectItem.constrainToRect(
                             dprRound(v), 
                             annotationsToolBar.width, 
                             annotationsToolBar.bounds, 
                             annotationsToolBar.leftPadding
-                        );
+                        ));
                     }
                     when: screensRectItem.allowToolbars && !annotationsToolBar.rememberPosition
                     restoreMode: Binding.RestoreNone
@@ -760,7 +760,7 @@ MouseArea {
                         const minY = annotationsToolBar.bounds.top + annotationsToolBar.topPadding;
                         const maxY = annotationsToolBar.bounds.bottom - annotationsToolBar.height - annotationsToolBar.bottomPadding;
                         
-                        return Math.max(minY, Math.min(dprRound(v), maxY));
+                        return dprRound(Math.max(minY, Math.min(dprRound(v), maxY)));
                     }
                     when: screensRectItem.allowToolbars && !annotationsToolBar.rememberPosition
                     restoreMode: Binding.RestoreNone
@@ -907,12 +907,12 @@ MouseArea {
                     value: {
                         const v = SelectionEditor.selection.empty ? (root.width - toolBar.width) / 2 + root.viewportRect.x
                                                     : SelectionEditor.selection.horizontalCenter - toolBar.width / 2
-                        return screensRectItem.constrainToRect(
+                        return dprRound(screensRectItem.constrainToRect(
                             dprRound(v), 
                             toolBar.width, 
                             toolBar.bounds, 
                             toolBar.leftPadding
-                        );
+                        ));
                     }
                     when: screensRectItem.allowToolbars && !toolBar.rememberPosition
                     restoreMode: Binding.RestoreNone
@@ -936,7 +936,7 @@ MouseArea {
 
                         const minY = toolBar.bounds.top + toolBar.topPadding;
                         const maxY = toolBar.bounds.bottom - toolBar.height - toolBar.bottomPadding;
-                        return Math.max(minY, Math.min(dprRound(v), maxY));
+                        return dprRound(Math.max(minY, Math.min(dprRound(v), maxY)));
                     }
                     when: screensRectItem.allowToolbars && !toolBar.rememberPosition
                     restoreMode: Binding.RestoreNone
@@ -949,7 +949,7 @@ MouseArea {
                         easing.type: Easing.OutCubic
                     }
                 }
-                layer.enabled: true // improves the visuals of the opacity animation
+                layer.enabled: opacity > 0 && opacity < 1 // only use offscreen layer during opacity animation to keep fractional-DPR text crisp
                 focusPolicy: Qt.NoFocus
                 contentItem: Loader {
                     sourceComponent: SpectacleCore.videoMode ? videoToolBarComponent : imageFinalizerToolBarComponent
