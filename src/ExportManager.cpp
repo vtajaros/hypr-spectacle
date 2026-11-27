@@ -13,7 +13,9 @@
 #include <QBuffer>
 #include <QClipboard>
 #include <QDir>
+#include <QFile>
 #include <QFileDialog>
+#include <QFileInfo>
 #include <QFuture>
 #include <QFutureSynchronizer>
 #include <QImageWriter>
@@ -27,11 +29,15 @@
 #include <QRegularExpression>
 #include <QRegularExpressionMatch>
 #include <QSaveFile>
+#include <QSet>
+#include <QStandardPaths>
 #include <QString>
 #include <QTemporaryDir>
 #include <QTemporaryFile>
+#include <QTextStream>
 #include <QtConcurrent/QtConcurrentRun>
 #include <QTimer>
+#include <QUrl>
 
 #include <KIO/DeleteJob>
 #include <KIO/FileCopyJob>
@@ -57,6 +63,122 @@ static inline bool fileExists(const QUrl &url)
     existsJob->exec();
 
     return (existsJob->error() == KJob::NoError);
+}
+
+static QList<QUrl> buildSaveAsSidebarUrls(const QList<QUrl> &defaultSidebarUrls)
+{
+    QList<QUrl> result;
+    QSet<QString> seenPaths;
+
+    auto addDir = [&result, &seenPaths](const QString &rawPath) {
+        if (rawPath.isEmpty()) {
+            return;
+        }
+        const QString clean = QDir::cleanPath(rawPath);
+        const QFileInfo info(clean);
+        if (!info.exists() || !info.isDir()) {
+            return;
+        }
+        QString key = info.canonicalFilePath();
+        if (key.isEmpty()) {
+            key = clean;
+        }
+        if (!seenPaths.contains(key)) {
+            seenPaths.insert(key);
+            result.append(QUrl::fromLocalFile(clean));
+        }
+    };
+
+    const QString homePath = QDir::homePath();
+    addDir(homePath);
+
+    QString configDir = QStandardPaths::writableLocation(QStandardPaths::ConfigLocation);
+    if (configDir.isEmpty()) {
+        configDir = homePath + u"/.config"_s;
+    }
+
+    QFile userDirsFile(configDir + u"/user-dirs.dirs"_s);
+    if (userDirsFile.open(QIODevice::ReadOnly | QIODevice::Text)) {
+        QTextStream in(&userDirsFile);
+        while (!in.atEnd()) {
+            const QString line = in.readLine().trimmed();
+            if (line.isEmpty() || line.startsWith(u'#')) {
+                continue;
+            }
+            const qsizetype eqIdx = line.indexOf(u'=');
+            if (eqIdx <= 0) {
+                continue;
+            }
+            const QString key = line.left(eqIdx).trimmed();
+            if (!key.startsWith(u"XDG_"_s) || !key.endsWith(u"_DIR"_s)) {
+                continue;
+            }
+            QString val = line.mid(eqIdx + 1).trimmed();
+            if (val.size() >= 2) {
+                const QChar first = val.front();
+                const QChar last = val.back();
+                if ((first == u'"' && last == u'"') || (first == u'\'' && last == u'\'')) {
+                    val = val.mid(1, val.size() - 2);
+                    if (first == u'"') {
+                        val.replace(u"\\\""_s, u"\""_s);
+                        val.replace(u"\\\\"_s, u"\\"_s);
+                        val.replace(u"\\$"_s, u"$"_s);
+                    }
+                }
+            }
+            if (val == u"$HOME"_s || val == u"${HOME}"_s) {
+                val = homePath;
+            } else if (val.startsWith(u"$HOME/"_s)) {
+                val = homePath + val.mid(5);
+            } else if (val.startsWith(u"${HOME}/"_s)) {
+                val = homePath + val.mid(7);
+            } else if (val == u"~"_s) {
+                val = homePath;
+            } else if (val.startsWith(u"~/"_s)) {
+                val = homePath + val.mid(1);
+            }
+            addDir(val);
+        }
+    }
+
+    QFile bookmarksFile(configDir + u"/gtk-3.0/bookmarks"_s);
+    if (bookmarksFile.open(QIODevice::ReadOnly | QIODevice::Text)) {
+        QTextStream in(&bookmarksFile);
+        while (!in.atEnd()) {
+            const QString line = in.readLine().trimmed();
+            if (line.isEmpty() || line.startsWith(u'#')) {
+                continue;
+            }
+            qsizetype splitIdx = -1;
+            for (qsizetype i = 0; i < line.size(); ++i) {
+                if (line.at(i) == u' ' || line.at(i) == u'\t') {
+                    splitIdx = i;
+                    break;
+                }
+            }
+            const QString uriToken = (splitIdx >= 0) ? line.left(splitIdx) : line;
+            const QUrl url = QUrl::fromEncoded(uriToken.toUtf8(), QUrl::TolerantMode);
+            if (!url.isValid() || !url.isLocalFile()) {
+                continue;
+            }
+            addDir(url.toLocalFile());
+        }
+    }
+
+    for (const QUrl &url : defaultSidebarUrls) {
+        if (url == QUrl(u"file:"_s) || url == QUrl(u"file:///"_s) || url == QUrl::fromLocalFile(QDir::rootPath())) {
+            const QString rootKey = QFileInfo(QDir::rootPath()).canonicalFilePath();
+            if (rootKey.isEmpty() || !seenPaths.contains(rootKey)) {
+                result.append(url);
+            }
+            break;
+        }
+    }
+
+    if (result.isEmpty()) {
+        return defaultSidebarUrls;
+    }
+    return result;
 }
 
 class ExportManager::Private
@@ -673,6 +795,10 @@ void ExportManager::exportImage(ExportManager::Actions actions, QUrl url)
         auto dialog = new QFileDialog();
         dialog->setAcceptMode(QFileDialog::AcceptSave);
         dialog->setFileMode(QFileDialog::AnyFile);
+        const auto sidebarUrls = buildSaveAsSidebarUrls(dialog->sidebarUrls());
+        if (!sidebarUrls.isEmpty()) {
+            dialog->setSidebarUrls(sidebarUrls);
+        }
         QUrl dirUrl = url.adjusted(QUrl::RemoveFilename);
         if (!dirUrl.isValid()) {
             dirUrl = Settings::self()->lastImageSaveAsLocation().adjusted(QUrl::RemoveFilename);
@@ -868,6 +994,10 @@ void ExportManager::exportVideo(ExportManager::Actions actions, const QUrl &inpu
         auto dialog = new QFileDialog();
         dialog->setAcceptMode(QFileDialog::AcceptSave);
         dialog->setFileMode(QFileDialog::AnyFile);
+        const auto sidebarUrls = buildSaveAsSidebarUrls(dialog->sidebarUrls());
+        if (!sidebarUrls.isEmpty()) {
+            dialog->setSidebarUrls(sidebarUrls);
+        }
         QUrl dirUrl = outputUrl.adjusted(QUrl::RemoveFilename);
         if (!dirUrl.isValid()) {
             dirUrl = Settings::self()->lastVideoSaveAsLocation().adjusted(QUrl::RemoveFilename);
