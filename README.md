@@ -1,123 +1,150 @@
-# <img src="logo.png" width="48"/> Spectacle - The KDE Screenshot Utility
+# <img src="logo.png" width="48"/> hypr-spectacle
 
-Spectacle is a screenshot taking utility for the KDE desktop. Spectacle
-can also be used in non-KDE X11 desktop environments.
+**`hypr-spectacle`** is a native [Hyprland](https://hyprland.org/) port of [KDE Spectacle](https://apps.kde.org/spectacle/), forked from upstream commit `fa533590` on branch `hyprland-backend`.
 
-![Screenshot of Spectacle](https://cdn.kde.org/screenshots/spectacle/spectacle.png)
+Instead of requiring KWin's private D-Bus/Wayland protocols (`org.kde.KWin.ScreenShot2` and `zkde_screencast_unstable_v1`), `hypr-spectacle` adds native Hyprland image and video platform backends alongside LayerShell, OCR, clipboard, and desktop-integration fixes so Spectacle's full workflow runs seamlessly on Hyprland.
 
-## Hyprland Backend (Fork)
+---
 
-This fork adds native Hyprland screenshot and screen-recording support on top of upstream KDE Spectacle (`fa533590`) on branch `hyprland-backend`.
+## Supported Features on Hyprland
 
-### What Changed Over Upstream
+| Feature | Status | Details |
+| :--- | :--- | :--- |
+| **Full Screen (`-f`) & Scaled (`-f --scaled`)** | Working | Multi-monitor compositing with proper DPR handling and 1× scaled export |
+| **Current Screen (`-m`)** | Working | Detects the monitor under the cursor via `hyprctl -j cursorpos` |
+| **Active Window (`-a`) & Under Cursor (`-u`)** | Working | Captures exact window geometry via `hyprctl` + `grim -g` with title metadata |
+| **Rectangular Region (`-r`)** | Working | Crisp 1:1 `LayerShellQt` `LayerOverlay` with smooth Hyprland fade-out |
+| **Background / Pointer / Delay (`-b`, `-p`, `-d`, `-o`, `-c`, `-C`)** | Working | Passes `-c` to `grim`, supports timed captures and headless saving/copying |
+| **Screen Recording (`-R r`, `-R s`, `-R w`)** | Working | Records Region, Screen, or Window (static geometry) to MP4/H.264 via `wf-recorder` |
+| **Recording Audio (System / Mic)** | Working | PipeWire/Pulse audio capture (`--audio=<source>`) with Settings source selector |
+| **Stop Recording Controls** | Working | Pulsing System Tray icon click, re-pressing the record keybind, or `--stop-recording` |
+| **Extract Text (OCR)** | Working | Dynamic UI/Export submenu updates + `wl-copy` Wayland persistence + desktop popups |
+| **Annotations & Edit (`-E`)** | Working | Full annotation editor, blur/pixelate tools, color/font pickers |
+| **QR Code Scanner** | Working | Automatic QR/barcode scanning via `Prison` / `ZXing` |
+| **Export / Save As / Notifications** | Working | GTK/Thunar places in Save As sidebar, Open With, Purpose Share, Print, `dunst` popups |
 
-- **Hyprland image capture backend** ([`ImagePlatformHyprland`](src/Platforms/ImagePlatformHyprland.h), [`ImagePlatformHyprland.cpp`](src/Platforms/ImagePlatformHyprland.cpp), [`PlatformLoader.cpp`](src/Platforms/PlatformLoader.cpp), [`Main.cpp`](src/Main.cpp), [`src/CMakeLists.txt`](src/CMakeLists.txt)):
-  - Automatically selected when `HYPRLAND_INSTANCE_SIGNATURE` is non-empty and both `hyprctl` and `grim` are available in `PATH` (no extra library dependencies).
-  - Supports **Full Screen** (`AllScreens` / `-f`), **Full Screen Scaled** (`AllScreensScaled` / `-f --scaled`), **Current Screen** (`CurrentScreen` / `-m`), **Active Window** (`ActiveWindow` / `-a`), **Window Under Cursor** (`WindowUnderCursor` / `-u`), and **Rectangular Region** (`PerScreenImageNative` / `-r`), including pointer capture (`-p` / `grim -c`) and delay (`-d`).
-  - Queries enabled monitors, cursor position, active window, and clients asynchronously via `hyprctl -j`, runs `grim` with 10 s timeouts, and composites multi-monitor outputs using upstream's logical geometry, `devicePixelRatio`, and `ImageMetaData` logic.
-- **Hyprland screen recording backend** ([`VideoPlatformHyprland`](src/Platforms/VideoPlatformHyprland.h), [`VideoPlatformHyprland.cpp`](src/Platforms/VideoPlatformHyprland.cpp), [`VideoAudioSourceComboBox`](src/Gui/SettingsDialog/VideoAudioSourceComboBox.h), [`CommandLineOptions.h`](src/CommandLineOptions.h), [`SpectacleCore.cpp`](src/SpectacleCore.cpp)):
-  - Automatically selected on Hyprland when `wf-recorder` and `hyprctl` are available in `PATH` (falls back with an install hint if `wf-recorder` is missing).
-  - Supports **Region** (`-R r`), **Screen** (`-R s`), and **Window** (`-R w`) recording to **MP4/H.264** (`libx264`, `yuv420p`, `preset=veryfast`).
-  - Supports PipeWire/Pulse audio capture (`--audio=<source>`) with an **Audio Source** selector in **Settings → Video Save Options** (None, Default Output Monitor, Default Microphone, or any source listed by `pactl list short sources`), synced with the **Options** menu checkboxes.
-  - Supports stopping an active recording cleanly via the pulsing System Tray icon (`SIGINT` to `wf-recorder`), re-triggering the recording command, or `--stop-recording`.
-- **LayerShell region overlay** ([`SpectacleCore.cpp`](src/SpectacleCore.cpp)):
-  - Places Hyprland region capture windows (`CaptureWindow`) on `LayerShellQt::Window::LayerOverlay` (`scope = "spectacle-region"`, all-edge anchors, `exclusiveZone = -1`) to prevent open zoom shifts and exit flashes.
-- **OCR & Wayland clipboard fixes** ([`OcrManager.cpp`](src/OcrManager.cpp), [`ExportMenu.cpp`](src/Gui/ExportMenu.cpp), [`GeneralOptionsPage.cpp`](src/Gui/SettingsDialog/GeneralOptionsPage.cpp)):
-  - Emits `statusChanged` when Tesseract finishes initializing so the Viewer **Extract Text** action, **Export → Extract Text by Language** submenu, and Settings OCR selector update dynamically.
-  - Uses `wl-copy` on Hyprland (falling back to `KSystemClipboard`) so extracted OCR text stays on the clipboard after Spectacle exits.
-- **Save As sidebar places** ([`ExportManager.cpp`](src/ExportManager.cpp)):
-  - Populates `QFileDialog`'s sidebar for both image and video Save As dialogs from `$HOME`, `~/.config/user-dirs.dirs` (including custom `XDG_*_DIR` entries), and `~/.config/gtk-3.0/bookmarks` (deduplicated in order, preserving the root item at the end when normally shown), so GTK/Thunar folders appear even under `QT_QPA_PLATFORMTHEME=qt6ct`.
+---
 
-### Runtime Dependencies & Building
+## Architecture & Changes Over Upstream
 
-- **Runtime:** `hyprctl` (Hyprland), `grim`, `wf-recorder` (for screen recording), `pactl` (optional, for PipeWire audio source listing/selection), `wl-copy` (optional, for OCR clipboard persistence)
-- **Build:**
-  ```bash
-  cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
-  cmake --build build -j"$(nproc)"
-  ```
-  *(Or `-DCMAKE_BUILD_TYPE=Debug` for development.)*
+### 1. Hyprland Image Capture Backend
+- **Files:** [`src/Platforms/ImagePlatformHyprland.h`](src/Platforms/ImagePlatformHyprland.h), [`src/Platforms/ImagePlatformHyprland.cpp`](src/Platforms/ImagePlatformHyprland.cpp), [`src/Platforms/PlatformLoader.cpp`](src/Platforms/PlatformLoader.cpp), [`src/Main.cpp`](src/Main.cpp), [`src/CMakeLists.txt`](src/CMakeLists.txt)
+- Automatically selected on Wayland when `HYPRLAND_INSTANCE_SIGNATURE` is non-empty and both `hyprctl` and `grim` are in `PATH` (adds zero new shared-library dependencies).
+- Implements `AllScreens`, `AllScreensScaled`, `CurrentScreen`, `ActiveWindow`, `WindowUnderCursor`, and `PerScreenImageNative` using async `hyprctl -j` queries (`monitors`, `cursorpos`, `activewindow`, `clients`) paired with `grim` (`-t ppm`, `-s <scale>`, `-g <geom>`, `-c` when pointer is enabled) and 10 s process timeouts.
+- Composites multi-monitor captures using upstream's logical geometry, `devicePixelRatio`, and `ImageMetaData` (`logicalXY`, `screen`, `windowTitle`, `subGeometryList`) conventions, and downscales mixed/HiDPI composites to 1× logical pixels for `AllScreensScaled`.
 
-### Recommended Hyprland Session Setup
+### 2. Hyprland Screen Recording Backend & PipeWire Audio
+- **Files:** [`src/Platforms/VideoPlatformHyprland.h`](src/Platforms/VideoPlatformHyprland.h), [`src/Platforms/VideoPlatformHyprland.cpp`](src/Platforms/VideoPlatformHyprland.cpp), [`src/Platforms/PlatformLoader.cpp`](src/Platforms/PlatformLoader.cpp), [`src/Gui/SettingsDialog/VideoAudioSourceComboBox.h`](src/Gui/SettingsDialog/VideoAudioSourceComboBox.h), [`src/Gui/SettingsDialog/VideoAudioSourceComboBox.cpp`](src/Gui/SettingsDialog/VideoAudioSourceComboBox.cpp), [`src/Gui/SettingsDialog/VideoSaveOptions.ui`](src/Gui/SettingsDialog/VideoSaveOptions.ui), [`src/Gui/SettingsDialog/VideoSaveOptionsPage.h`](src/Gui/SettingsDialog/VideoSaveOptionsPage.h), [`src/Gui/SettingsDialog/VideoSaveOptionsPage.cpp`](src/Gui/SettingsDialog/VideoSaveOptionsPage.cpp), [`src/Gui/SettingsDialog/spectacle.kcfg`](src/Gui/SettingsDialog/spectacle.kcfg), [`src/CommandLineOptions.h`](src/CommandLineOptions.h), [`src/SpectacleCore.cpp`](src/SpectacleCore.cpp)
+- Automatically selected on Hyprland when `wf-recorder` and `hyprctl` are available; falls back cleanly to `VideoPlatformNull` with `"Install wf-recorder to enable screen recording on Hyprland."` when `wf-recorder` is missing.
+- Supports `Screen` (`-o <monitor>`), `Region` (`-g <inner-even-rect>`), and `Window` (`-g <clamped-even-rect>`) recording to **MP4/H.264** (`-c libx264 -x yuv420p -p preset=veryfast`), normalizing upstream's `DefaultFormat` (`WebM_VP9`) to `MP4_H264`.
+- Delays recorder launch by 150 ms after hiding UI/selection toolbars so overlays do not appear in the first frame, and finalizes MP4s cleanly via `SIGINT` (with a 5 s `SIGKILL` fallback).
+- Adds a persistent `videoAudioSource` setting (`none`, `default-sink-monitor`, `default-source`, or any PipeWire/Pulse source from `pactl list short sources`) exposed via **Audio Source** in **Settings → Video Save Options** and kept in sync with **Options → Record system audio / Record microphone**.
+- Adds `--stop-recording` to CLI options, handles idle `--stop-recording` without opening a window, toggles active recordings off on repeat `-R` calls, and keeps `m_recordingEventLoopLocker` held whenever Screen/Window recording hides windows.
 
-1. **Wrapper script (`~/.local/bin/spectacle-hypr`):**
-   Force `--new-instance` (`-i`) for screenshot launches so keybinds never exit early into a lingering instance, while keeping the single `KDBusService` instance for recording start/stop commands:
-   ```bash
-   #!/usr/bin/env bash
-   SPECTACLE_HYPR_BIN="${SPECTACLE_HYPR_BIN:-/path/to/hypr-spectacle/build/bin/spectacle}"
-   use_new_instance=1
-   for arg in "$@"; do
-       case "$arg" in
-           -R|--record|--record=*|--stop-recording)
-               use_new_instance=0
-               break
-               ;;
-       esac
-   done
-   if [ "$use_new_instance" -eq 1 ]; then
-       exec "$SPECTACLE_HYPR_BIN" -i "$@"
-   else
-       exec "$SPECTACLE_HYPR_BIN" "$@"
-   fi
-   ```
-   *(Do **not** set `QT_FONT_DPI` to adjust UI font size — Qt6 scales `QScreen::geometry()` by `QT_FONT_DPI / 96`, which zooms the fullscreen region capture overlay. Use `qt6ct` or `app.setFont()` instead.)*
-2. **Hyprland window & layer rules (`~/.config/hypr/hyprland.lua`):**
-   Disable window animations on Spectacle windows and use a smooth fade on the `spectacle-region` layer surface:
-   ```lua
-   hl.windowrulev2('no_anim', 'class:^org\\.kde\\.spectacle$')
-   hl.layer_rule({ animation = "fade", match = { namespace = "^spectacle-region$" } })
-   ```
-3. **Keybinds:**
-   - Fullscreen capture: `spectacle-hypr -f` (`Print`)
-   - Current screen capture: `spectacle-hypr -m` (`Shift+Print`)
-   - Active window capture: `spectacle-hypr -a` (`Alt+Print`)
-   - Window under cursor capture: `spectacle-hypr -u` (`Ctrl+Alt+Print`)
-   - Region capture: `spectacle-hypr -r` (`Super+Shift+S`)
-   - Region recording toggle: `spectacle-hypr -R r` (`Super+Shift+R`)
-   - Screen recording toggle: `spectacle-hypr -R s` (`Super+Ctrl+R`)
-   - Stop active recording: `spectacle-hypr --stop-recording` (`Super+Alt+R`, or fallback `pkill -INT wf-recorder`)
-4. **Notification & clipboard notes:**
-   - Ensure `~/.config/spectacle.notifyrc` does not blank out `[Event/ocrTextExtracted]` (`Action=Popup`) so `"Text Extracted"` notifications appear via `dunst`.
-   - OCR text persists via `wl-copy`. For screenshot image copies (`Print` / Copy Image) to persist after Spectacle exits, run `wl-clip-persist --clipboard regular` or `cliphist` in your Hyprland session.
+### 3. LayerShell Region Overlay
+- **Files:** [`src/SpectacleCore.cpp`](src/SpectacleCore.cpp)
+- Moves Hyprland region selection windows (`CaptureWindow`) onto `LayerShellQt::Window::LayerOverlay` with scope `"spectacle-region"`, all-edge anchors, `exclusiveZone = -1`, and exclusive keyboard interactivity (or `KeyboardInteractivityNone` for click-through video region recording outlines), preventing compositor `popin`/zoom shifts on open and wallpaper flashes on `Escape`.
 
-### Current Limitations
+### 4. OCR & Wayland Clipboard Fixes
+- **Files:** [`src/OcrManager.cpp`](src/OcrManager.cpp), [`src/Gui/ExportMenu.cpp`](src/Gui/ExportMenu.cpp), [`src/Gui/SettingsDialog/GeneralOptionsPage.cpp`](src/Gui/SettingsDialog/GeneralOptionsPage.cpp), [`src/SpectacleCore.cpp`](src/SpectacleCore.cpp)
+- Emits `OcrManager::statusChanged` when Tesseract finishes async initialization (even when `m_status` stays `Ready`), dynamically revealing **Extract Text** in the Viewer toolbar, **Export → Extract Text by Language**, and OCR language settings regardless of window open timing.
+- Uses `wl-copy` on Hyprland (falling back to `KSystemClipboard`) so extracted OCR text stays in the Wayland clipboard after Spectacle closes.
+- Skips flashing the Viewer window open during region OCR when `closeAfterOcr=true`, holding `QEventLoopLocker` cleanly across empty/failed notifications too.
 
-- Window recording captures a static rectangle from the target window's geometry at recording start (does not follow moved/resized windows).
-- `wf-recorder` always includes the compositor mouse cursor (toggling "Include mouse pointer" off has no effect when recording).
-- Window capture ignores `includeDecorations` and `includeShadow` flags (Hyprland renders its own decorations/shadows); `OnClick` shutter mode and rotated (`transform % 2 != 0`) outputs are unsupported/untested.
+### 5. Save As Sidebar Places
+- **Files:** [`src/ExportManager.cpp`](src/ExportManager.cpp)
+- Populates Qt's `QFileDialog` sidebar for both image and video Save As dialogs from `$HOME`, `~/.config/user-dirs.dirs` (including custom `XDG_*_DIR` paths), and `~/.config/gtk-3.0/bookmarks` so Thunar/GTK places show up even outside Plasma (`qt6ct`).
 
-## Get help
-You can get help in :
-* Forum: https://discuss.kde.org/tag/spectacle
-* Matrix: https://matrix.to/#/#kde:kde.org
-* IRC: irc://irc.libera.chat/kde
-## Contributing
+---
 
-Spectacle is developed under the KDE umbrella and uses KDE infrastructure
-for development.
+## Dependencies & Building
 
-Please see the file [`CONTRIBUTING`](./CONTRIBUTING.md) for details on coding style and how
-to contribute patches. Please note that pull requests on GitHub aren't
-supported. The recommended way of contributing patches is via KDE's
-instance of GitLab at https://invent.kde.org/plasma/spectacle.
+### Runtime Dependencies
+- **Required:** `hyprctl` (Hyprland), `grim`
+- **Screen Recording:** `wf-recorder`, `pactl` (PipeWire/PulseAudio source selection), StatusNotifier tray host (e.g. `quickshell` or `waybar`) for clickable tray stop
+- **OCR:** `tesseract` + language data (e.g. `tesseract-data-eng`), `wl-clipboard` (`wl-copy` for clipboard persistence)
+- **Notifications:** `org.freedesktop.Notifications` daemon (e.g. `dunst`)
 
-When building Spectacle yourself (including when using kde-builder), you may
-find that Spectacle is not authorized to take screenshots or recordings with
-your system's installed KWin. To work around this, you can either also build
-KWin from source, or use the `KWIN_SCREENSHOT_NO_PERMISSION_CHECKS=1`/\
-`KWIN_WAYLAND_NO_PERMISSION_CHECKS=1` environment variables in your session.
+### Build Instructions
+```bash
+cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
+cmake --build build -j"$(nproc)"
+```
+*(Use `-DCMAKE_BUILD_TYPE=Debug` for development; binary is written to `build/bin/spectacle`.)*
 
-## Release Schedule
+---
 
-Spectacle is released by KDE's release service and has three
-major releases every year. They are numbered YY.MM, where YY is the two-
-digit year and MM is the two-digit month. Major releases are made in April,
-August and December every year. The Spectacle version follows the KDE
-release service version.
+## Hyprland Session Setup
 
-## Reporting Bugs
+### 1. Wrapper Script (`~/.local/bin/spectacle-hypr`)
+Screenshot keybinds should pass `--new-instance` (`-i`) so launching while another instance holds the clipboard/notification never exits early without opening the UI, while recording binds omit `-i` so the `KDBusService` unique instance handles start/stop toggles:
 
-Please report bugs at KDE's Bugzilla, available at https://bugs.kde.org/.
+```bash
+#!/usr/bin/env bash
+SPECTACLE_HYPR_BIN="${SPECTACLE_HYPR_BIN:-/path/to/hypr-spectacle/build/bin/spectacle}"
 
-For discussions, the `#kde-devel` IRC channel and the kde-devel mailing list
-are good places to post.
+use_new_instance=1
+for arg in "$@"; do
+    case "$arg" in
+        -R|--record|--record=*|--stop-recording)
+            use_new_instance=0
+            break
+            ;;
+    esac
+done
+
+if [ "$use_new_instance" -eq 1 ]; then
+    exec "$SPECTACLE_HYPR_BIN" -i "$@"
+else
+    exec "$SPECTACLE_HYPR_BIN" "$@"
+fi
+```
+
+> **Note:** Do **not** set `QT_FONT_DPI` to resize fonts — Qt6 scales `QScreen::geometry()` by `QT_FONT_DPI / 96`, which zooms the fullscreen region overlay. Configure fonts via `qt6ct` or application font settings instead.
+
+### 2. Window & Layer Rules
+Disable animations on Spectacle's windows and fade the `spectacle-region` layer surface cleanly:
+
+**Hyprland 0.57+ Lua (`~/.config/hypr/hyprland.lua`):**
+```lua
+hl.windowrulev2('no_anim', 'class:^org\\.kde\\.spectacle$')
+hl.layer_rule({ animation = "fade", match = { namespace = "^spectacle-region$" } })
+```
+
+**Classic `hyprland.conf` equivalent:**
+```ini
+windowrule = match:class ^(org\.kde\.spectacle)$, no_anim on
+layerrule = animation fade, spectacle-region
+```
+
+### 3. Suggested Keybinds
+Make sure any existing bind calling system `/usr/bin/spectacle` is replaced with `spectacle-hypr`:
+
+| Keybind | Action | Command |
+| :--- | :--- | :--- |
+| `Print` | Full screen screenshot | `spectacle-hypr -f` |
+| `Shift+Print` | Current monitor screenshot | `spectacle-hypr -m` |
+| `Alt+Print` | Active window screenshot | `spectacle-hypr -a` |
+| `Ctrl+Alt+Print` | Window under cursor screenshot | `spectacle-hypr -u` |
+| `Super+Shift+S` | Rectangular region screenshot | `spectacle-hypr -r` |
+| `Super+Shift+R` | Region recording (start / toggle stop) | `spectacle-hypr -R r` |
+| `Super+Ctrl+R` | Screen recording (start / toggle stop) | `spectacle-hypr -R s` |
+| `Super+Alt+R` | Stop active recording | `spectacle-hypr --stop-recording` |
+
+### 4. Notifications & Clipboard Notes
+- **OCR notifications:** Check `~/.config/spectacle.notifyrc` and ensure `[Event/ocrTextExtracted]` has `Action=Popup` (not `Action=`) so `"Text Extracted"` popups appear in `dunst`.
+- **Image clipboard persistence:** Extracted OCR text persists across exits via `wl-copy`. For screenshot images copied on capture (`Print` / **Copy Image**) to stay in the clipboard after Spectacle closes, run `wl-clip-persist --clipboard regular` (or `cliphist`) in your Hyprland session.
+
+---
+
+## Known Limitations
+- **Window recording:** `wf-recorder` records a fixed geometry rectangle taken from the target window when recording starts and will not follow moved or resized windows.
+- **Cursor visibility in recordings:** `wf-recorder` 0.6.0 always renders the mouse cursor (unchecking *Include mouse pointer* has no effect for recordings).
+- **Video formats:** Only `MP4/H.264` is enabled for `VideoPlatformHyprland`.
+- **Capture flags & rotated outputs:** Window captures ignore `--no-decoration`/`--no-shadow` (Hyprland renders its own decorations/shadows); `OnClick` (`-w`) shutter mode and rotated monitors (`transform % 2 != 0`) are unsupported/untested.
+
+---
+
+## Upstream & License
+
+Based on [KDE Spectacle](https://invent.kde.org/plasma/spectacle) (upstream commit `fa533590`). Licensed under `GPL-2.0-or-later` and `LGPL-2.0-or-later` — see [`LICENSES/`](LICENSES/).
