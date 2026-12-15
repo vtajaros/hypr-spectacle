@@ -203,6 +203,7 @@ MouseArea {
         x: -root.viewportRect.x
         y: -root.viewportRect.y
         enabled: selectionRectangle.enabled
+        visible: !SpectacleCore.videoPlatform.isRecording
         component SelectionHandle: Handle {
             visible: enabled && selectionRectangle.visible
                 && SelectionEditor.dragLocation === SelectionEditor.None
