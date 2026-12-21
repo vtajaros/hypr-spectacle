@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: spectacle\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-25 01:28+0000\n"
+"POT-Creation-Date: 2026-12-16 01:06+0000\n"
 "PO-Revision-Date: 2024-12-25 19:45+0530\n"
 "Last-Translator: kali <shreekantkalwar@gmail.com>\n"
 "Language-Team: Sanskrit <kde-i18n-doc@kde.org>\n"
@@ -549,19 +549,15 @@ msgstr "फन्ट् :"
 
 #: src/Gui/AnnotationOptionsToolBarContents.qml:273
 #, kde-format
-msgctxt "%2 font family, %3 font style name, %1 font point size"
-msgid "%2 %3 %1pt"
-msgid_plural "%2 %3 %1pts"
-msgstr[0] "%2 %3 %1pt"
-msgstr[1] "%2 %3 %1pts"
+msgctxt "%1 font point size %2 font family, %3 font style name"
+msgid "%1pt %2 %3"
+msgstr ""
 
 #: src/Gui/AnnotationOptionsToolBarContents.qml:274
 #, kde-format
-msgctxt "%2 font family %1 font point size"
-msgid "%2 %1pt"
-msgid_plural "%2 %1pts"
-msgstr[0] "%2 %1pt"
-msgstr[1] "%2 %1pts"
+msgctxt "%1 font point size %2 font family"
+msgid "%1pt %2"
+msgstr ""
 
 #: src/Gui/AnnotationOptionsToolBarContents.qml:286
 #, kde-format
@@ -943,21 +939,21 @@ msgctxt "@action"
 msgid "Help"
 msgstr "साहाय्यम्‌"
 
-#: src/Gui/InlineMessageList.qml:153
+#: src/Gui/InlineMessageList.qml:147
 #, fuzzy, kde-format
 #| msgid "Open Containing Folder"
 msgctxt "@action:button"
 msgid "Open Containing Folder"
 msgstr "Containing Folder उद्घाटयन्तु"
 
-#: src/Gui/InlineMessageList.qml:163
+#: src/Gui/InlineMessageList.qml:157
 #, fuzzy, kde-format
 #| msgid "Copy image to clipboard"
 msgctxt "@action:button"
 msgid "Copy to Clipboard"
 msgstr "चित्रं क्लिप्बोर्ड् प्रति प्रतिलिख्यताम्"
 
-#: src/Gui/InlineMessageList.qml:173
+#: src/Gui/InlineMessageList.qml:167
 #, kde-format
 msgctxt "@action:button close inline notification"
 msgid "Close"
@@ -1507,6 +1503,36 @@ msgctxt "Preview of the user configured filename"
 msgid "Preview:"
 msgstr "पूर्वावलोकनम् :"
 
+#: src/Gui/SettingsDialog/ImageSaveOptionsPage.cpp:203
+#, kde-format
+msgctxt "@info concise PNG format description"
+msgid "Lossless, high compatibility"
+msgstr ""
+
+#: src/Gui/SettingsDialog/ImageSaveOptionsPage.cpp:207
+#, kde-format
+msgctxt "@info concise JPEG format description"
+msgid "Lossy, high compatibility"
+msgstr ""
+
+#: src/Gui/SettingsDialog/ImageSaveOptionsPage.cpp:212
+#, kde-format
+msgctxt "@info concise WebP format description"
+msgid "Lossy or lossless, fair compatibility"
+msgstr ""
+
+#: src/Gui/SettingsDialog/ImageSaveOptionsPage.cpp:217
+#, kde-format
+msgctxt "@info concise AVIF format description"
+msgid "Lossy or lossless, low compatibility"
+msgstr ""
+
+#: src/Gui/SettingsDialog/ImageSaveOptionsPage.cpp:221
+#, kde-format
+msgctxt "@info concise JXL format description"
+msgid "Lossy or lossless, low compatibility"
+msgstr ""
+
 #: src/Gui/SettingsDialog/SaveOptionsUtils.h:40
 #, kde-kuit-format
 msgctxt "@info"
@@ -1872,7 +1898,7 @@ msgctxt "Decimal number of seconds"
 msgid " seconds"
 msgstr " सेकण्ड्"
 
-#: src/Gui/SpectacleWindow.cpp:201
+#: src/Gui/SpectacleWindow.cpp:205
 #, kde-format
 msgctxt "@title:window"
 msgid "%1 second"
@@ -1880,19 +1906,19 @@ msgid_plural "%1 seconds"
 msgstr[0] "%1 द्वितीयम्"
 msgstr[1] "%1 सेकण्ड्"
 
-#: src/Gui/SpectacleWindow.cpp:204
+#: src/Gui/SpectacleWindow.cpp:208
 #, kde-format
 msgctxt "@title:window Unsaved Screenshot"
 msgid "Unsaved"
 msgstr "अरक्षितम्"
 
-#: src/Gui/SpectacleWindow.cpp:262 src/Gui/SpectacleWindow.cpp:285
+#: src/Gui/SpectacleWindow.cpp:266 src/Gui/SpectacleWindow.cpp:278
 #, kde-format
 msgctxt "@info"
 msgid "Saving image…"
 msgstr ""
 
-#: src/Gui/SpectacleWindow.cpp:304
+#: src/Gui/SpectacleWindow.cpp:286
 #, fuzzy, kde-format
 #| msgid "Copy image to clipboard"
 msgctxt "@info"
@@ -1919,7 +1945,7 @@ msgstr "जूम :"
 msgid "Image Zoom"
 msgstr "इमेज ज़ूम"
 
-#: src/Gui/ViewerWindow.cpp:53
+#: src/Gui/ViewerWindow.cpp:57
 #, fuzzy, kde-format
 #| msgctxt "@info"
 #| msgid "There was a problem sharing the image: %1"
@@ -1982,7 +2008,7 @@ msgstr ""
 msgid "Orientation and Script Detection"
 msgstr ""
 
-#: src/Platforms/ImagePlatformKWin.cpp:129
+#: src/Platforms/ImagePlatformKWin.cpp:128
 #, fuzzy, kde-format
 #| msgctxt "@info"
 #| msgid "Bad width for KWin screenshot: %1"
@@ -1990,7 +2016,7 @@ msgctxt "@info, %1 is the width"
 msgid "Bad width for KWin screenshot: %1"
 msgstr "KWin स्क्रीनशॉट् कृते दुर्विस्तारः: %1"
 
-#: src/Platforms/ImagePlatformKWin.cpp:134
+#: src/Platforms/ImagePlatformKWin.cpp:133
 #, fuzzy, kde-format
 #| msgctxt "@info"
 #| msgid "Bad height for KWin screenshot: %1"
@@ -1998,7 +2024,7 @@ msgctxt "@info, %1 is the height"
 msgid "Bad height for KWin screenshot: %1"
 msgstr "KWin स्क्रीनशॉट् कृते दुर्गतिः: %1"
 
-#: src/Platforms/ImagePlatformKWin.cpp:139
+#: src/Platforms/ImagePlatformKWin.cpp:138
 #, fuzzy, kde-format
 #| msgctxt "@info"
 #| msgid "Bad width for KWin screenshot: %1"
@@ -2006,7 +2032,7 @@ msgctxt "@info, %1 is the stride"
 msgid "Bad stride for KWin screenshot: %1"
 msgstr "KWin स्क्रीनशॉट् कृते दुर्विस्तारः: %1"
 
-#: src/Platforms/ImagePlatformKWin.cpp:146
+#: src/Platforms/ImagePlatformKWin.cpp:145
 #, fuzzy, kde-format
 #| msgctxt "@info"
 #| msgid "Bad format for KWin screenshot: %1"
@@ -2014,12 +2040,12 @@ msgctxt "@info, %1 is a file format like 'png', 'jpg'"
 msgid "Bad format for KWin screenshot: %1"
 msgstr "KWin स्क्रीनशॉट् कृते दुष्टस्वरूपम्: %1"
 
-#: src/Platforms/ImagePlatformKWin.cpp:151
+#: src/Platforms/ImagePlatformKWin.cpp:150
 #, kde-format
 msgid "mmap() failed: %1"
 msgstr ""
 
-#: src/Platforms/ImagePlatformKWin.cpp:273
+#: src/Platforms/ImagePlatformKWin.cpp:257
 #, fuzzy, kde-format
 #| msgctxt "@info"
 #| msgid ""
@@ -2033,7 +2059,7 @@ msgstr ""
 "KWin स्क्रीनशॉट् अनुरोधः विफलः अभवत्:\n"
 "%1"
 
-#: src/Platforms/ImagePlatformKWin.cpp:275
+#: src/Platforms/ImagePlatformKWin.cpp:259
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2043,7 +2069,7 @@ msgstr ""
 "सम्भाव्य प्रासंगिकसूचना : १.\n"
 "%1"
 
-#: src/Platforms/ImagePlatformKWin.cpp:285
+#: src/Platforms/ImagePlatformKWin.cpp:269
 #, kde-format
 msgctxt "@info"
 msgid "Unsupported KWin screenshot type metadata: %1"
@@ -2247,13 +2273,13 @@ msgctxt "@action global shortcut"
 msgid "Launch Spectacle without capturing"
 msgstr "कैप्चरिंग विना Spectacle प्रारम्भं कुर्वन्तु"
 
-#: src/SpectacleCore.cpp:278
+#: src/SpectacleCore.cpp:282
 #, kde-format
 msgctxt "@info"
 msgid "An error occurred while taking a screenshot."
 msgstr "स्क्रीनशॉट् गृह्णन् त्रुटिः अभवत् ।"
 
-#: src/SpectacleCore.cpp:307
+#: src/SpectacleCore.cpp:311
 #, fuzzy, kde-format
 #| msgctxt "@info:tooltip title for recording tray icon"
 #| msgid "Spectacle is Recording"
@@ -2261,13 +2287,13 @@ msgctxt "@info:tooltip title for recording tray icon"
 msgid "Spectacle is Recording with Sound"
 msgstr "तमाशा Recording अस्ति"
 
-#: src/SpectacleCore.cpp:308
+#: src/SpectacleCore.cpp:312
 #, kde-format
 msgctxt "@info:tooltip title for recording tray icon"
 msgid "Spectacle is Recording"
 msgstr "तमाशा Recording अस्ति"
 
-#: src/SpectacleCore.cpp:313
+#: src/SpectacleCore.cpp:317
 #, fuzzy, kde-format
 #| msgctxt "recording notification title"
 #| msgid "Spectacle is Recording"
@@ -2275,19 +2301,19 @@ msgctxt "recording notification title"
 msgid "Spectacle is Recording with Sound"
 msgstr "तमाशा Recording अस्ति"
 
-#: src/SpectacleCore.cpp:314
+#: src/SpectacleCore.cpp:318
 #, kde-format
 msgctxt "recording notification title"
 msgid "Spectacle is Recording"
 msgstr "तमाशा Recording अस्ति"
 
-#: src/SpectacleCore.cpp:340
+#: src/SpectacleCore.cpp:344
 #, kde-format
 msgctxt "recording notification message without shortcut"
 msgid "To finish the recording, click the pulsing red System Tray icon."
 msgstr ""
 
-#: src/SpectacleCore.cpp:341
+#: src/SpectacleCore.cpp:345
 #, kde-kuit-format
 msgctxt "recording notification message with shortcut"
 msgid ""
@@ -2295,13 +2321,13 @@ msgid ""
 "<shortcut>%1</shortcut>."
 msgstr ""
 
-#: src/SpectacleCore.cpp:357
+#: src/SpectacleCore.cpp:361
 #, kde-format
 msgctxt "missing webp support notification title"
 msgid "WebP support is missing."
 msgstr "WebP समर्थनम् अभावितम् अस्ति।"
 
-#: src/SpectacleCore.cpp:358
+#: src/SpectacleCore.cpp:362
 #, kde-format
 msgctxt "missing webp support notification message"
 msgid ""
@@ -2311,7 +2337,7 @@ msgstr ""
 "कृपया Spectacle कृते एनिमेटेड् सिस्टम् ट्रे चिह्नानि प्राप्तुं Qt Image Formats संस्थापयन्तु, "
 "ततः एतत् पैकेजिंग् समस्यां स्ववितरकं प्रति सूचयन्तु ।"
 
-#: src/SpectacleCore.cpp:394
+#: src/SpectacleCore.cpp:398
 #, fuzzy, kde-format
 #| msgctxt "recording notification title"
 #| msgid "Spectacle is Recording"
@@ -2319,13 +2345,13 @@ msgctxt "recording notification title"
 msgid "Spectacle is Finishing the Recording"
 msgstr "तमाशा Recording अस्ति"
 
-#: src/SpectacleCore.cpp:395
+#: src/SpectacleCore.cpp:399
 #, kde-format
 msgctxt "recording notification message"
 msgid "Please wait"
 msgstr ""
 
-#: src/SpectacleCore.cpp:397
+#: src/SpectacleCore.cpp:401
 #, fuzzy, kde-format
 #| msgctxt "recording notification title"
 #| msgid "Spectacle is Recording"
@@ -2333,7 +2359,7 @@ msgctxt "@info:tooltip title for rendering tray icon"
 msgid "Spectacle is Finishing the Recording"
 msgstr "तमाशा Recording अस्ति"
 
-#: src/SpectacleCore.cpp:399
+#: src/SpectacleCore.cpp:403
 #, fuzzy, kde-format
 #| msgctxt "@info:tooltip subtitle for recording tray icon"
 #| msgid ""
@@ -2347,7 +2373,7 @@ msgstr ""
 "अभिलेखितः समयः : %1\n"
 "रिकार्डिङ्ग् समाप्तुं क्लिक् कुर्वन्तु"
 
-#: src/SpectacleCore.cpp:424
+#: src/SpectacleCore.cpp:428
 #, kde-format
 msgctxt "@info:tooltip subtitle for recording tray icon"
 msgid ""
@@ -2357,13 +2383,13 @@ msgstr ""
 "अभिलेखितः समयः : %1\n"
 "रिकार्डिङ्ग् समाप्तुं क्लिक् कुर्वन्तु"
 
-#: src/SpectacleCore.cpp:452
+#: src/SpectacleCore.cpp:456
 #, kde-format
 msgctxt "@info"
 msgid "An error occurred while attempting to record the screen."
 msgstr "पटलस्य अभिलेखनार्थं प्रयतमाने त्रुटिः अभवत् ।"
 
-#: src/SpectacleCore.cpp:501
+#: src/SpectacleCore.cpp:505
 #, fuzzy, kde-kuit-format
 #| msgid ""
 #| "The screenshot was copied to the clipboard and saved as <a href=\"%1\">"
@@ -2374,7 +2400,7 @@ msgid ""
 "link>"
 msgstr "स्क्रीनशॉट् क्लिप्बोर्ड् मध्ये प्रतिलिपितः <a href=\"%1\">%2</a> इति रूपेण रक्षितः"
 
-#: src/SpectacleCore.cpp:505
+#: src/SpectacleCore.cpp:509
 #, fuzzy, kde-kuit-format
 #| msgid ""
 #| "The screenshot has been saved as <a href=\"%1\">%2</a> and its location "
@@ -2387,21 +2413,21 @@ msgstr ""
 "स्क्रीनशॉट् <a href=\"%1\">%2</a> इति रक्षितः अस्ति तस्य स्थानं च क्लिप्बोर्ड् प्रति "
 "प्रतिलिखितम् अस्ति"
 
-#: src/SpectacleCore.cpp:510
+#: src/SpectacleCore.cpp:514
 #, fuzzy, kde-kuit-format
 #| msgid "The screenshot was saved as <a href=\"%1\">%2</a>"
 msgctxt "@info"
 msgid "The screenshot was saved as <link url=\"%1\">%2</link>"
 msgstr "स्क्रीनशॉट् <a href=\"%1\">%2</a> इति रूपेण रक्षितम्"
 
-#: src/SpectacleCore.cpp:514
+#: src/SpectacleCore.cpp:518
 #, fuzzy, kde-format
 #| msgid "The screenshot has been copied to the clipboard."
 msgctxt "@info"
 msgid "The screenshot has been copied to the clipboard."
 msgstr "स्क्रीनशॉट् क्लिप्बोर्ड् मध्ये प्रतिलिपितः अस्ति ।"
 
-#: src/SpectacleCore.cpp:546
+#: src/SpectacleCore.cpp:550
 #, fuzzy, kde-kuit-format
 #| msgid ""
 #| "The video has been saved as <a href=\"%1\">%2</a> and its location has "
@@ -2414,14 +2440,14 @@ msgstr ""
 "विडियो <a href=\"%1\">%2</a> इति रक्षितः अस्ति तस्य स्थानं च क्लिप्बोर्ड् प्रति "
 "प्रतिलिखितम् अस्ति"
 
-#: src/SpectacleCore.cpp:551
+#: src/SpectacleCore.cpp:555
 #, fuzzy, kde-kuit-format
 #| msgid "The video was saved as <a href=\"%1\">%2</a>"
 msgctxt "@info"
 msgid "The video was saved as <link url=\"%1\">%2</link>"
 msgstr "विडियो <a href=\"%1\">%2</a> इति रूपेण रक्षितः आसीत्"
 
-#: src/SpectacleCore.cpp:555
+#: src/SpectacleCore.cpp:559
 #, kde-format
 msgctxt "@info"
 msgid "The video location has been copied to the clipboard."
@@ -2430,70 +2456,64 @@ msgstr "विडियो स्थानं क्लिप्बोर्ड�
 #. i18nc because it doesn't work with the link replacement logic.
 #. Also see https://invent.kde.org/graphics/spectacle/-/merge_requests/432#note_1111125
 #.
-#: src/SpectacleCore.cpp:575
+#: src/SpectacleCore.cpp:579
 #, fuzzy, kde-format
 #| msgid "QR Code found: %1"
 msgctxt "@info"
 msgid "Code found: %1"
 msgstr "QR कोडः प्राप्तः: %1"
 
-#: src/SpectacleCore.cpp:579
+#: src/SpectacleCore.cpp:583
 #, fuzzy, kde-format
 #| msgid "Found QR code with binary content."
 msgctxt "@info"
 msgid "Found QR code with binary content."
 msgstr "द्विचक्रीयसामग्रीयुक्तः QR कोडः प्राप्तः।"
 
-#: src/SpectacleCore.cpp:587
+#: src/SpectacleCore.cpp:591
 #, kde-format
 msgctxt "@info"
 msgid "Text extraction failed"
 msgstr ""
 
-#: src/SpectacleCore.cpp:592
+#: src/SpectacleCore.cpp:596
 #, kde-format
 msgctxt "@info"
 msgid "No text found in the image"
 msgstr ""
 
-#: src/SpectacleCore.cpp:596
+#: src/SpectacleCore.cpp:600
 #, kde-format
 msgctxt "@info"
 msgid "Text extraction completed"
 msgstr ""
 
-#: src/SpectacleCore.cpp:604
+#: src/SpectacleCore.cpp:608
 #, kde-format
 msgctxt "@info:notification title"
 msgid "Text Extracted"
 msgstr ""
 
-#: src/SpectacleCore.cpp:623
+#: src/SpectacleCore.cpp:627
 #, kde-format
 msgctxt "@info The variables are language names, e.g. 'English and German'"
 msgid "%1 and %2"
 msgstr ""
 
-#: src/SpectacleCore.cpp:628
+#: src/SpectacleCore.cpp:632
 #, fuzzy, kde-kuit-format
 #| msgid "Copy image to clipboard"
 msgctxt "@info:notification"
 msgid "Text copied to clipboard.<nl/>Languages used: %1"
 msgstr "चित्रं क्लिप्बोर्ड् प्रति प्रतिलिख्यताम्"
 
-#: src/SpectacleCore.cpp:633
+#: src/SpectacleCore.cpp:637
 #, kde-format
 msgctxt "@action:button"
 msgid "Open in Text Editor"
 msgstr ""
 
-#: src/SpectacleCore.cpp:776
-#, kde-format
-msgctxt "@info"
-msgid "Please select a region before extracting text"
-msgstr ""
-
-#: src/SpectacleCore.cpp:798
+#: src/SpectacleCore.cpp:799
 #, fuzzy, kde-format
 #| msgctxt "@info"
 #| msgid "KWin Screencasting is not available."
@@ -2501,7 +2521,7 @@ msgctxt "@info"
 msgid "OCR is not available."
 msgstr "KWin Screencasting इति उपलब्धं नास्ति ।"
 
-#: src/SpectacleCore.cpp:804
+#: src/SpectacleCore.cpp:806
 #, fuzzy, kde-format
 #| msgctxt "@info"
 #| msgid "KWin Screencasting is not available."
@@ -2509,93 +2529,112 @@ msgctxt "@info"
 msgid "No screenshot available."
 msgstr "KWin Screencasting इति उपलब्धं नास्ति ।"
 
-#: src/SpectacleCore.cpp:808
+#: src/SpectacleCore.cpp:810
 #, kde-format
 msgctxt "@info"
 msgid "Extracting text from image..."
 msgstr ""
 
-#: src/SpectacleCore.cpp:1058
+#: src/SpectacleCore.cpp:1060
 #, kde-format
 msgctxt "@info:shell"
 msgid ""
 "--scaled is only allowed together with -f/--fullscreen and will be ignored"
 msgstr ""
 
-#: src/SpectacleCore.cpp:1073
+#: src/SpectacleCore.cpp:1075
 #, kde-format
 msgctxt "@info:shell"
 msgid "%1 is not a valid mode for --record"
 msgstr "%1 --record कृते वैधविधिः नास्ति"
 
-#: src/SpectacleCore.cpp:1309
+#: src/SpectacleCore.cpp:1319
 #, fuzzy, kde-format
 #| msgid ""
 #| "A screenshot was saved as '%1' to '%2' and the file path of the "
 #| "screenshot has been saved to your clipboard."
 msgctxt "%1 is the filename, %2 the path to the save location"
 msgid ""
-"A screenshot was saved as '%1' to '%2' and the file path of the screenshot "
-"has been saved to your clipboard."
+"A screenshot was saved as '%1' to '<a href='%2'>%3</a>' and the file path of "
+"the screenshot has been saved to your clipboard."
 msgstr ""
 "एकः स्क्रीनशॉट् '%1' तः '%2' पर्यन्तं रक्षितः आसीत् तथा च स्क्रीनशॉट् इत्यस्य सञ्चिकामार्गः "
 "भवतः क्लिप्बोर्ड् मध्ये रक्षितः अस्ति ।"
 
-#: src/SpectacleCore.cpp:1313
+#: src/SpectacleCore.cpp:1325
 #, fuzzy, kde-format
 #| msgctxt "Placeholder is filename"
 #| msgid "A screenshot was saved as '%1' to your Pictures folder."
 msgctxt "%1 is the filename"
-msgid "A screenshot was saved as '%1' to your Pictures folder."
+msgid ""
+"A screenshot was saved as '%1' to your <a href='%2'>Pictures</a> folder."
 msgstr "भवतः चित्रपुटे '%1' इति रूपेण स्क्रीनशॉट् रक्षितम् ।"
 
-#: src/SpectacleCore.cpp:1316
+#: src/SpectacleCore.cpp:1328
+#, fuzzy, kde-format
+#| msgctxt "Placeholder is filename"
+#| msgid "A screenshot was saved as '%1' to your Pictures folder."
+msgctxt "%1 is the filename"
+msgid ""
+"A screenshot was saved as '%1' to your <a href='%2'>Screenshots</a> folder."
+msgstr "भवतः चित्रपुटे '%1' इति रूपेण स्क्रीनशॉट् रक्षितम् ।"
+
+#: src/SpectacleCore.cpp:1333
 #, fuzzy, kde-format
 #| msgid "A screenshot was saved as '%1' to '%2'."
 msgctxt "%1 is the filename, %2 the path to the save location"
-msgid "A screenshot was saved as '%1' to '%2'."
+msgid "A screenshot was saved as '%1' to '<a href='%2'>%3</a>'."
 msgstr "एकं स्क्रीनशॉट् '%1' तः '%2' पर्यन्तं रक्षितम् आसीत् ।"
 
-#: src/SpectacleCore.cpp:1320
+#: src/SpectacleCore.cpp:1339
 #, kde-format
 msgid "A screenshot was saved to your clipboard."
 msgstr "भवतः क्लिप्बोर्ड् मध्ये एकः स्क्रीनशॉट् रक्षितः आसीत् ।"
 
-#: src/SpectacleCore.cpp:1325
+#: src/SpectacleCore.cpp:1345
 #, fuzzy, kde-format
 #| msgid ""
 #| "A recording was saved as '%1' to '%2' and the file path of the recording "
 #| "has been saved to your clipboard."
 msgctxt "%1 is the filename, %2 the path to the save location"
 msgid ""
-"A recording was saved as '%1' to '%2' and the file path of the recording has "
-"been saved to your clipboard."
+"A recording was saved as '%1' to '<a href='%2'>%3</a>' and the file path of "
+"the recording has been saved to your clipboard."
 msgstr ""
 "एकं रिकार्डिङ्ग् '%1' तः '%2' पर्यन्तं रक्षितम् आसीत् तथा च रिकार्डिङ्ग् इत्यस्य "
 "सञ्चिकामार्गः भवतः क्लिप्बोर्ड् मध्ये रक्षितः अस्ति ।"
 
-#: src/SpectacleCore.cpp:1327
+#: src/SpectacleCore.cpp:1351
 #, fuzzy, kde-format
 #| msgctxt "Placeholder is filename"
 #| msgid "A recording was saved as '%1' to your Videos folder."
 msgctxt "%1 is the filename"
-msgid "A recording was saved as '%1' to your Videos folder."
+msgid "A recording was saved as '%1' to your <a href='%2'>Videos</a> folder."
 msgstr "एकं रिकार्डिङ्ग् भवतः Videos समुच्चय मध्ये '%1' इति रूपेण रक्षितम् आसीत् ।"
 
-#: src/SpectacleCore.cpp:1329
+#: src/SpectacleCore.cpp:1354
+#, fuzzy, kde-format
+#| msgctxt "Placeholder is filename"
+#| msgid "A recording was saved as '%1' to your Videos folder."
+msgctxt "%1 is the filename"
+msgid ""
+"A recording was saved as '%1' to your <a href='%2'>Screencasts</a> folder."
+msgstr "एकं रिकार्डिङ्ग् भवतः Videos समुच्चय मध्ये '%1' इति रूपेण रक्षितम् आसीत् ।"
+
+#: src/SpectacleCore.cpp:1357
 #, fuzzy, kde-format
 #| msgid "A recording was saved as '%1' to '%2'."
 msgctxt "%1 is the filename, %2 the path to the save location"
-msgid "A recording was saved as '%1' to '%2'."
+msgid "A recording was saved as '%1' to '<a href='%2'>%3</a>'."
 msgstr "एकं अभिलेखनं '%1' तः '%2' पर्यन्तं रक्षितम् आसीत् ।"
 
-#: src/SpectacleCore.cpp:1341
+#: src/SpectacleCore.cpp:1372
 #, kde-format
 msgctxt "Open the screenshot we just saved"
 msgid "Open"
 msgstr "उद्घाटित"
 
-#: src/SpectacleCore.cpp:1355
+#: src/SpectacleCore.cpp:1386
 #, kde-format
 msgid "Annotate"
 msgstr "टिप्पणीं कुरुत"
@@ -2623,6 +2662,18 @@ msgstr "एनिमेटेड् WebP (GIF इत्यस्मात् उ
 msgctxt "@item:inlistbox Container/encoder"
 msgid "GIF (compatible, but inefficient)"
 msgstr "GIF (सङ्गतम्, परन्तु अकुशलम्)"
+
+#~ msgctxt "%2 font family, %3 font style name, %1 font point size"
+#~ msgid "%2 %3 %1pt"
+#~ msgid_plural "%2 %3 %1pts"
+#~ msgstr[0] "%2 %3 %1pt"
+#~ msgstr[1] "%2 %3 %1pts"
+
+#~ msgctxt "%2 font family %1 font point size"
+#~ msgid "%2 %1pt"
+#~ msgid_plural "%2 %1pts"
+#~ msgstr[0] "%2 %1pt"
+#~ msgstr[1] "%2 %1pts"
 
 #~ msgctxt "@info"
 #~ msgid "Could not open file descriptor for reading KWin screenshot."

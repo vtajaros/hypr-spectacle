@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: spectacle\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-25 01:28+0000\n"
-"PO-Revision-Date: 2026-11-19 22:42+0900\n"
+"POT-Creation-Date: 2026-12-16 01:06+0000\n"
+"PO-Revision-Date: 2026-12-15 21:17+0900\n"
 "Last-Translator: Kisaragi Hiu <mail@kisaragi-hiu.com>\n"
 "Language-Team: Traditional Chinese <zh-l10n@lists.slat.org>\n"
 "Language: zh_TW\n"
@@ -535,17 +535,15 @@ msgstr "文字："
 
 #: src/Gui/AnnotationOptionsToolBarContents.qml:273
 #, kde-format
-msgctxt "%2 font family, %3 font style name, %1 font point size"
-msgid "%2 %3 %1pt"
-msgid_plural "%2 %3 %1pts"
-msgstr[0] "%2 %3 %1pt"
+msgctxt "%1 font point size %2 font family, %3 font style name"
+msgid "%1pt %2 %3"
+msgstr ""
 
 #: src/Gui/AnnotationOptionsToolBarContents.qml:274
 #, kde-format
-msgctxt "%2 font family %1 font point size"
-msgid "%2 %1pt"
-msgid_plural "%2 %1pts"
-msgstr[0] "%2 %1pt"
+msgctxt "%1 font point size %2 font family"
+msgid "%1pt %2"
+msgstr ""
 
 #: src/Gui/AnnotationOptionsToolBarContents.qml:286
 #, kde-format
@@ -787,7 +785,7 @@ msgstr "%1 秒"
 #: src/Gui/DialogPage.qml:53
 #, kde-format
 msgid "Configure Spectacle…"
-msgstr "設定 Spectacle⋯"
+msgstr "設定 Spectacle…"
 
 #: src/Gui/DialogPage.qml:61
 #, kde-format
@@ -902,19 +900,19 @@ msgctxt "@action"
 msgid "Help"
 msgstr "說明"
 
-#: src/Gui/InlineMessageList.qml:153
+#: src/Gui/InlineMessageList.qml:147
 #, kde-format
 msgctxt "@action:button"
 msgid "Open Containing Folder"
 msgstr "開啟包含資料夾"
 
-#: src/Gui/InlineMessageList.qml:163
+#: src/Gui/InlineMessageList.qml:157
 #, kde-format
 msgctxt "@action:button"
 msgid "Copy to Clipboard"
 msgstr "複製到剪貼簿"
 
-#: src/Gui/InlineMessageList.qml:173
+#: src/Gui/InlineMessageList.qml:167
 #, kde-format
 msgctxt "@action:button close inline notification"
 msgid "Close"
@@ -1428,6 +1426,36 @@ msgctxt "Preview of the user configured filename"
 msgid "Preview:"
 msgstr "預覽："
 
+#: src/Gui/SettingsDialog/ImageSaveOptionsPage.cpp:203
+#, kde-format
+msgctxt "@info concise PNG format description"
+msgid "Lossless, high compatibility"
+msgstr "無損，相容性良好"
+
+#: src/Gui/SettingsDialog/ImageSaveOptionsPage.cpp:207
+#, kde-format
+msgctxt "@info concise JPEG format description"
+msgid "Lossy, high compatibility"
+msgstr "有損，相容性良好"
+
+#: src/Gui/SettingsDialog/ImageSaveOptionsPage.cpp:212
+#, kde-format
+msgctxt "@info concise WebP format description"
+msgid "Lossy or lossless, fair compatibility"
+msgstr "可以無損也可以有損，相容性堪用"
+
+#: src/Gui/SettingsDialog/ImageSaveOptionsPage.cpp:217
+#, kde-format
+msgctxt "@info concise AVIF format description"
+msgid "Lossy or lossless, low compatibility"
+msgstr "可以無損也可以有損，相容性不佳"
+
+#: src/Gui/SettingsDialog/ImageSaveOptionsPage.cpp:221
+#, kde-format
+msgctxt "@info concise JXL format description"
+msgid "Lossy or lossless, low compatibility"
+msgstr "可以無損也可以有損，相容性不佳"
+
 #: src/Gui/SettingsDialog/SaveOptionsUtils.h:40
 #, kde-kuit-format
 msgctxt "@info"
@@ -1788,31 +1816,30 @@ msgctxt "Decimal number of seconds"
 msgid " seconds"
 msgstr " 秒"
 
-#: src/Gui/SpectacleWindow.cpp:201
+#: src/Gui/SpectacleWindow.cpp:205
 #, kde-format
 msgctxt "@title:window"
 msgid "%1 second"
 msgid_plural "%1 seconds"
 msgstr[0] "%1 秒"
 
-#: src/Gui/SpectacleWindow.cpp:204
+#: src/Gui/SpectacleWindow.cpp:208
 #, kde-format
 msgctxt "@title:window Unsaved Screenshot"
 msgid "Unsaved"
 msgstr "未儲存"
 
-#: src/Gui/SpectacleWindow.cpp:262 src/Gui/SpectacleWindow.cpp:285
+#: src/Gui/SpectacleWindow.cpp:266 src/Gui/SpectacleWindow.cpp:278
 #, kde-format
 msgctxt "@info"
 msgid "Saving image…"
-msgstr ""
+msgstr "儲存影像中…"
 
-#: src/Gui/SpectacleWindow.cpp:304
-#, fuzzy, kde-format
-#| msgid "Copy image to clipboard"
+#: src/Gui/SpectacleWindow.cpp:286
+#, kde-format
 msgctxt "@info"
 msgid "Copying image to the clipboard…"
-msgstr "複製影像到剪貼簿"
+msgstr "正在複製影像到剪貼簿…"
 
 #: src/Gui/UndoRedoGroup.qml:31
 #, kde-format
@@ -1834,7 +1861,7 @@ msgstr "縮放："
 msgid "Image Zoom"
 msgstr "圖片縮放"
 
-#: src/Gui/ViewerWindow.cpp:53
+#: src/Gui/ViewerWindow.cpp:57
 #, kde-format
 msgctxt "@info, %1 is the error message"
 msgid "There was a problem sharing the image: %1"
@@ -1893,38 +1920,36 @@ msgstr "數學式偵測"
 msgid "Orientation and Script Detection"
 msgstr "方向與書寫系統偵測"
 
-#: src/Platforms/ImagePlatformKWin.cpp:129
+#: src/Platforms/ImagePlatformKWin.cpp:128
 #, kde-format
 msgctxt "@info, %1 is the width"
 msgid "Bad width for KWin screenshot: %1"
 msgstr "KWin 螢幕截圖寬度不正確：%1"
 
-#: src/Platforms/ImagePlatformKWin.cpp:134
+#: src/Platforms/ImagePlatformKWin.cpp:133
 #, kde-format
 msgctxt "@info, %1 is the height"
 msgid "Bad height for KWin screenshot: %1"
 msgstr "KWin 螢幕截圖高度不正確：%1"
 
-#: src/Platforms/ImagePlatformKWin.cpp:139
-#, fuzzy, kde-format
-#| msgctxt "@info, %1 is the width"
-#| msgid "Bad width for KWin screenshot: %1"
+#: src/Platforms/ImagePlatformKWin.cpp:138
+#, kde-format
 msgctxt "@info, %1 is the stride"
 msgid "Bad stride for KWin screenshot: %1"
-msgstr "KWin 螢幕截圖寬度不正確：%1"
+msgstr "KWin 螢幕截圖 stride 不正確：%1"
 
-#: src/Platforms/ImagePlatformKWin.cpp:146
+#: src/Platforms/ImagePlatformKWin.cpp:145
 #, kde-format
 msgctxt "@info, %1 is a file format like 'png', 'jpg'"
 msgid "Bad format for KWin screenshot: %1"
 msgstr "KWin 螢幕截圖格式不正確：%1"
 
-#: src/Platforms/ImagePlatformKWin.cpp:151
+#: src/Platforms/ImagePlatformKWin.cpp:150
 #, kde-format
 msgid "mmap() failed: %1"
 msgstr "mmap() 失敗：%1"
 
-#: src/Platforms/ImagePlatformKWin.cpp:273
+#: src/Platforms/ImagePlatformKWin.cpp:257
 #, kde-format
 msgctxt "@info, %1 is an error message"
 msgid ""
@@ -1934,7 +1959,7 @@ msgstr ""
 "KWin 螢幕截圖請求失敗：\n"
 "%1"
 
-#: src/Platforms/ImagePlatformKWin.cpp:275
+#: src/Platforms/ImagePlatformKWin.cpp:259
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -1944,7 +1969,7 @@ msgstr ""
 "可能有關的訊息：\n"
 "%1"
 
-#: src/Platforms/ImagePlatformKWin.cpp:285
+#: src/Platforms/ImagePlatformKWin.cpp:269
 #, kde-format
 msgctxt "@info"
 msgid "Unsupported KWin screenshot type metadata: %1"
@@ -2130,43 +2155,43 @@ msgctxt "@action global shortcut"
 msgid "Launch Spectacle without capturing"
 msgstr "啟動 Spectacle 但不擷取"
 
-#: src/SpectacleCore.cpp:278
+#: src/SpectacleCore.cpp:282
 #, kde-format
 msgctxt "@info"
 msgid "An error occurred while taking a screenshot."
 msgstr "進行螢幕截圖時發生錯誤。"
 
-#: src/SpectacleCore.cpp:307
+#: src/SpectacleCore.cpp:311
 #, kde-format
 msgctxt "@info:tooltip title for recording tray icon"
 msgid "Spectacle is Recording with Sound"
 msgstr "Spectacle 正在錄影與錄音"
 
-#: src/SpectacleCore.cpp:308
+#: src/SpectacleCore.cpp:312
 #, kde-format
 msgctxt "@info:tooltip title for recording tray icon"
 msgid "Spectacle is Recording"
 msgstr "Spectacle 正在錄影"
 
-#: src/SpectacleCore.cpp:313
+#: src/SpectacleCore.cpp:317
 #, kde-format
 msgctxt "recording notification title"
 msgid "Spectacle is Recording with Sound"
 msgstr "Spectacle 正在錄影與錄音"
 
-#: src/SpectacleCore.cpp:314
+#: src/SpectacleCore.cpp:318
 #, kde-format
 msgctxt "recording notification title"
 msgid "Spectacle is Recording"
 msgstr "Spectacle 正在錄影"
 
-#: src/SpectacleCore.cpp:340
+#: src/SpectacleCore.cpp:344
 #, kde-format
 msgctxt "recording notification message without shortcut"
 msgid "To finish the recording, click the pulsing red System Tray icon."
 msgstr "要完成錄影，請點擊系統匣當中閃爍的圖示。"
 
-#: src/SpectacleCore.cpp:341
+#: src/SpectacleCore.cpp:345
 #, kde-kuit-format
 msgctxt "recording notification message with shortcut"
 msgid ""
@@ -2175,13 +2200,13 @@ msgid ""
 msgstr ""
 "要完成錄影，請點擊系統匣當中閃爍的圖示或是按下 <shortcut>%1</shortcut>。"
 
-#: src/SpectacleCore.cpp:357
+#: src/SpectacleCore.cpp:361
 #, kde-format
 msgctxt "missing webp support notification title"
 msgid "WebP support is missing."
 msgstr "缺乏 WebP 支援。"
 
-#: src/SpectacleCore.cpp:358
+#: src/SpectacleCore.cpp:362
 #, kde-format
 msgctxt "missing webp support notification message"
 msgid ""
@@ -2191,25 +2216,25 @@ msgstr ""
 "請安裝「Qt 影像格式 (Qt Image Formats)」來讓 Spectacle 的系統匣圖示有動態效"
 "果，並請與您的發行版或軟體包打包者回報此問題。"
 
-#: src/SpectacleCore.cpp:394
+#: src/SpectacleCore.cpp:398
 #, kde-format
 msgctxt "recording notification title"
 msgid "Spectacle is Finishing the Recording"
 msgstr "Spectacle 正在完成錄製"
 
-#: src/SpectacleCore.cpp:395
+#: src/SpectacleCore.cpp:399
 #, kde-format
 msgctxt "recording notification message"
 msgid "Please wait"
 msgstr "請稍候"
 
-#: src/SpectacleCore.cpp:397
+#: src/SpectacleCore.cpp:401
 #, kde-format
 msgctxt "@info:tooltip title for rendering tray icon"
 msgid "Spectacle is Finishing the Recording"
 msgstr "Spectacle 正在完成錄製"
 
-#: src/SpectacleCore.cpp:399
+#: src/SpectacleCore.cpp:403
 #, kde-format
 msgctxt "@info:tooltip subtitle for rendering tray icon"
 msgid ""
@@ -2219,7 +2244,7 @@ msgstr ""
 "錄製時間：%1\n"
 "點擊以提早結束錄製（這會造成資料遺失）"
 
-#: src/SpectacleCore.cpp:424
+#: src/SpectacleCore.cpp:428
 #, kde-format
 msgctxt "@info:tooltip subtitle for recording tray icon"
 msgid ""
@@ -2229,13 +2254,13 @@ msgstr ""
 "錄製時間：%1\n"
 "點擊以完成錄製"
 
-#: src/SpectacleCore.cpp:452
+#: src/SpectacleCore.cpp:456
 #, kde-format
 msgctxt "@info"
 msgid "An error occurred while attempting to record the screen."
 msgstr "嘗試進行螢幕錄製時發生錯誤。"
 
-#: src/SpectacleCore.cpp:501
+#: src/SpectacleCore.cpp:505
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
@@ -2243,7 +2268,7 @@ msgid ""
 "link>"
 msgstr "螢幕截圖已複製至剪貼簿，且已存為 <link url=\"%1\">%2</link>"
 
-#: src/SpectacleCore.cpp:505
+#: src/SpectacleCore.cpp:509
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
@@ -2251,19 +2276,19 @@ msgid ""
 "has been copied to clipboard"
 msgstr "此螢幕截圖已存為 <link url=\"%1\">%2</link>，其位置已複製到剪貼簿"
 
-#: src/SpectacleCore.cpp:510
+#: src/SpectacleCore.cpp:514
 #, kde-kuit-format
 msgctxt "@info"
 msgid "The screenshot was saved as <link url=\"%1\">%2</link>"
 msgstr "螢幕截圖已儲存為 <link url=\"%1\">%2</link>"
 
-#: src/SpectacleCore.cpp:514
+#: src/SpectacleCore.cpp:518
 #, kde-format
 msgctxt "@info"
 msgid "The screenshot has been copied to the clipboard."
 msgstr "螢幕截圖已複製到剪貼簿。"
 
-#: src/SpectacleCore.cpp:546
+#: src/SpectacleCore.cpp:550
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
@@ -2271,13 +2296,13 @@ msgid ""
 "been copied to clipboard"
 msgstr "影片已存為 <link url=\"%1\">%2</link>，其位置已複製到剪貼簿"
 
-#: src/SpectacleCore.cpp:551
+#: src/SpectacleCore.cpp:555
 #, kde-kuit-format
 msgctxt "@info"
 msgid "The video was saved as <link url=\"%1\">%2</link>"
 msgstr "影片已儲存為 <link url=\"%1\">%2</link>"
 
-#: src/SpectacleCore.cpp:555
+#: src/SpectacleCore.cpp:559
 #, kde-format
 msgctxt "@info"
 msgid "The video location has been copied to the clipboard."
@@ -2286,149 +2311,160 @@ msgstr "影片位置已複製到剪貼簿。"
 #. i18nc because it doesn't work with the link replacement logic.
 #. Also see https://invent.kde.org/graphics/spectacle/-/merge_requests/432#note_1111125
 #.
-#: src/SpectacleCore.cpp:575
+#: src/SpectacleCore.cpp:579
 #, kde-format
 msgctxt "@info"
 msgid "Code found: %1"
 msgstr "找到條碼：%1"
 
-#: src/SpectacleCore.cpp:579
+#: src/SpectacleCore.cpp:583
 #, kde-format
 msgctxt "@info"
 msgid "Found QR code with binary content."
 msgstr "找到內容為二進位資料的 QR code。"
 
-#: src/SpectacleCore.cpp:587
+#: src/SpectacleCore.cpp:591
 #, kde-format
 msgctxt "@info"
 msgid "Text extraction failed"
 msgstr "文字取出失敗"
 
-#: src/SpectacleCore.cpp:592
+#: src/SpectacleCore.cpp:596
 #, kde-format
 msgctxt "@info"
 msgid "No text found in the image"
 msgstr "影像中沒有找到文字"
 
-#: src/SpectacleCore.cpp:596
+#: src/SpectacleCore.cpp:600
 #, kde-format
 msgctxt "@info"
 msgid "Text extraction completed"
 msgstr "文字取出完成"
 
-#: src/SpectacleCore.cpp:604
+#: src/SpectacleCore.cpp:608
 #, kde-format
 msgctxt "@info:notification title"
 msgid "Text Extracted"
 msgstr "文字已取出"
 
-#: src/SpectacleCore.cpp:623
+#: src/SpectacleCore.cpp:627
 #, kde-format
 msgctxt "@info The variables are language names, e.g. 'English and German'"
 msgid "%1 and %2"
 msgstr "%1 與 %2"
 
-#: src/SpectacleCore.cpp:628
+#: src/SpectacleCore.cpp:632
 #, kde-kuit-format
 msgctxt "@info:notification"
 msgid "Text copied to clipboard.<nl/>Languages used: %1"
 msgstr "文字已複製到剪貼簿。<nl/>使用的語言：%1"
 
-#: src/SpectacleCore.cpp:633
+#: src/SpectacleCore.cpp:637
 #, kde-format
 msgctxt "@action:button"
 msgid "Open in Text Editor"
 msgstr "用編輯器開啟"
 
-#: src/SpectacleCore.cpp:776
-#, kde-format
-msgctxt "@info"
-msgid "Please select a region before extracting text"
-msgstr "請先選取區域再來取出文字"
-
-#: src/SpectacleCore.cpp:798
+#: src/SpectacleCore.cpp:799
 #, kde-format
 msgctxt "@info"
 msgid "OCR is not available."
 msgstr "文字辨識無法使用。"
 
-#: src/SpectacleCore.cpp:804
+#: src/SpectacleCore.cpp:806
 #, kde-format
 msgctxt "@info"
 msgid "No screenshot available."
 msgstr "沒有可用的螢幕截圖。"
 
-#: src/SpectacleCore.cpp:808
+#: src/SpectacleCore.cpp:810
 #, kde-format
 msgctxt "@info"
 msgid "Extracting text from image..."
 msgstr "正在從影像取出文字…"
 
-#: src/SpectacleCore.cpp:1058
+#: src/SpectacleCore.cpp:1060
 #, kde-format
 msgctxt "@info:shell"
 msgid ""
 "--scaled is only allowed together with -f/--fullscreen and will be ignored"
 msgstr "--scaled 只能跟 -f/--fullscreen 一起使用，因此將被忽略"
 
-#: src/SpectacleCore.cpp:1073
+#: src/SpectacleCore.cpp:1075
 #, kde-format
 msgctxt "@info:shell"
 msgid "%1 is not a valid mode for --record"
 msgstr "%1 不是 --record 的有效模式"
 
-#: src/SpectacleCore.cpp:1309
+#: src/SpectacleCore.cpp:1319
 #, kde-format
 msgctxt "%1 is the filename, %2 the path to the save location"
 msgid ""
-"A screenshot was saved as '%1' to '%2' and the file path of the screenshot "
-"has been saved to your clipboard."
-msgstr "螢幕截圖已儲存為「%2」中的「%1」，且此路徑已複製到剪貼簿。"
+"A screenshot was saved as '%1' to '<a href='%2'>%3</a>' and the file path of "
+"the screenshot has been saved to your clipboard."
+msgstr ""
+"螢幕截圖已儲存為「<a href='%2'>%3</a>」中的「%1」，且此路徑已複製到剪貼簿。"
 
-#: src/SpectacleCore.cpp:1313
+#: src/SpectacleCore.cpp:1325
 #, kde-format
 msgctxt "%1 is the filename"
-msgid "A screenshot was saved as '%1' to your Pictures folder."
-msgstr "螢幕截圖已儲存為您的圖片資料夾中的「%1」。"
+msgid ""
+"A screenshot was saved as '%1' to your <a href='%2'>Pictures</a> folder."
+msgstr "螢幕截圖已儲存為您的<a href='%2'>圖片資料夾</a>中的「%1」。"
 
-#: src/SpectacleCore.cpp:1316
+#: src/SpectacleCore.cpp:1328
+#, kde-format
+msgctxt "%1 is the filename"
+msgid ""
+"A screenshot was saved as '%1' to your <a href='%2'>Screenshots</a> folder."
+msgstr "螢幕截圖已儲存為您的<a href='%2'>截圖資料夾</a>中的「%1」。"
+
+#: src/SpectacleCore.cpp:1333
 #, kde-format
 msgctxt "%1 is the filename, %2 the path to the save location"
-msgid "A screenshot was saved as '%1' to '%2'."
-msgstr "螢幕截圖已儲存為「%2」中的「%1」。"
+msgid "A screenshot was saved as '%1' to '<a href='%2'>%3</a>'."
+msgstr "螢幕截圖已儲存為「<a href='%2'>%3</a>」中的「%1」。"
 
-#: src/SpectacleCore.cpp:1320
+#: src/SpectacleCore.cpp:1339
 #, kde-format
 msgid "A screenshot was saved to your clipboard."
 msgstr "螢幕截圖已儲存至您的剪貼簿。"
 
-#: src/SpectacleCore.cpp:1325
+#: src/SpectacleCore.cpp:1345
 #, kde-format
 msgctxt "%1 is the filename, %2 the path to the save location"
 msgid ""
-"A recording was saved as '%1' to '%2' and the file path of the recording has "
-"been saved to your clipboard."
-msgstr "螢幕錄製已儲存為「%2」中的「%1」，且此路徑已複製到剪貼簿。"
+"A recording was saved as '%1' to '<a href='%2'>%3</a>' and the file path of "
+"the recording has been saved to your clipboard."
+msgstr ""
+"螢幕錄製已儲存為「<a href='%2'>%3</a>」中的「%1」，且此路徑已複製到剪貼簿。"
 
-#: src/SpectacleCore.cpp:1327
+#: src/SpectacleCore.cpp:1351
 #, kde-format
 msgctxt "%1 is the filename"
-msgid "A recording was saved as '%1' to your Videos folder."
-msgstr "螢幕錄製已儲存為您的影片資料夾中的「%1」。"
+msgid "A recording was saved as '%1' to your <a href='%2'>Videos</a> folder."
+msgstr "螢幕錄製已儲存為您的<a href='%2'>影片資料夾</a>中的「%1」。"
 
-#: src/SpectacleCore.cpp:1329
+#: src/SpectacleCore.cpp:1354
+#, kde-format
+msgctxt "%1 is the filename"
+msgid ""
+"A recording was saved as '%1' to your <a href='%2'>Screencasts</a> folder."
+msgstr "螢幕錄製已儲存為您的<a href='%2'>螢幕錄製資料夾</a>中的「%1」。"
+
+#: src/SpectacleCore.cpp:1357
 #, kde-format
 msgctxt "%1 is the filename, %2 the path to the save location"
-msgid "A recording was saved as '%1' to '%2'."
-msgstr "螢幕錄製已儲存為「%2」中的「%1」。"
+msgid "A recording was saved as '%1' to '<a href='%2'>%3</a>'."
+msgstr "螢幕錄製已儲存為「<a href='%2'>%3</a>」中的「%1」。"
 
-#: src/SpectacleCore.cpp:1341
+#: src/SpectacleCore.cpp:1372
 #, kde-format
 msgctxt "Open the screenshot we just saved"
 msgid "Open"
 msgstr "開啟"
 
-#: src/SpectacleCore.cpp:1355
+#: src/SpectacleCore.cpp:1386
 #, kde-format
 msgid "Annotate"
 msgstr "註記"
@@ -2456,6 +2492,20 @@ msgstr "動態 WebP（比 GIF 好）"
 msgctxt "@item:inlistbox Container/encoder"
 msgid "GIF (compatible, but inefficient)"
 msgstr "GIF（相容性高但較浪費空間）"
+
+#~ msgctxt "%2 font family, %3 font style name, %1 font point size"
+#~ msgid "%2 %3 %1pt"
+#~ msgid_plural "%2 %3 %1pts"
+#~ msgstr[0] "%2 %3 %1pt"
+
+#~ msgctxt "%2 font family %1 font point size"
+#~ msgid "%2 %1pt"
+#~ msgid_plural "%2 %1pts"
+#~ msgstr[0] "%2 %1pt"
+
+#~ msgctxt "@info"
+#~ msgid "Please select a region before extracting text"
+#~ msgstr "請先選取區域再來取出文字"
 
 #~ msgctxt "@info"
 #~ msgid "Could not open file descriptor for reading KWin screenshot."

@@ -9,8 +9,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: spectacle\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-25 01:28+0000\n"
-"PO-Revision-Date: 2026-11-25 16:26+0100\n"
+"POT-Creation-Date: 2026-12-16 01:06+0000\n"
+"PO-Revision-Date: 2026-12-16 12:45+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
 "Language: ca\n"
@@ -565,19 +565,15 @@ msgstr "Lletra:"
 
 #: src/Gui/AnnotationOptionsToolBarContents.qml:273
 #, kde-format
-msgctxt "%2 font family, %3 font style name, %1 font point size"
-msgid "%2 %3 %1pt"
-msgid_plural "%2 %3 %1pts"
-msgstr[0] "%2 %3 %1pt"
-msgstr[1] "%2 %3 %1pts"
+msgctxt "%1 font point size %2 font family, %3 font style name"
+msgid "%1pt %2 %3"
+msgstr "%1pt %2 %3"
 
 #: src/Gui/AnnotationOptionsToolBarContents.qml:274
 #, kde-format
-msgctxt "%2 font family %1 font point size"
-msgid "%2 %1pt"
-msgid_plural "%2 %1pts"
-msgstr[0] "%2 %1pt"
-msgstr[1] "%2 %1pts"
+msgctxt "%1 font point size %2 font family"
+msgid "%1pt %2"
+msgstr "%1pt %2"
 
 #: src/Gui/AnnotationOptionsToolBarContents.qml:286
 #, kde-format
@@ -944,19 +940,19 @@ msgctxt "@action"
 msgid "Help"
 msgstr "Ajuda"
 
-#: src/Gui/InlineMessageList.qml:153
+#: src/Gui/InlineMessageList.qml:147
 #, kde-format
 msgctxt "@action:button"
 msgid "Open Containing Folder"
 msgstr "Obre la carpeta contenidora"
 
-#: src/Gui/InlineMessageList.qml:163
+#: src/Gui/InlineMessageList.qml:157
 #, kde-format
 msgctxt "@action:button"
 msgid "Copy to Clipboard"
 msgstr "Copia al porta-retalls"
 
-#: src/Gui/InlineMessageList.qml:173
+#: src/Gui/InlineMessageList.qml:167
 #, kde-format
 msgctxt "@action:button close inline notification"
 msgid "Close"
@@ -1477,6 +1473,36 @@ msgctxt "Preview of the user configured filename"
 msgid "Preview:"
 msgstr "Vista prèvia:"
 
+#: src/Gui/SettingsDialog/ImageSaveOptionsPage.cpp:203
+#, kde-format
+msgctxt "@info concise PNG format description"
+msgid "Lossless, high compatibility"
+msgstr "Sense pèrdua, compatibilitat alta"
+
+#: src/Gui/SettingsDialog/ImageSaveOptionsPage.cpp:207
+#, kde-format
+msgctxt "@info concise JPEG format description"
+msgid "Lossy, high compatibility"
+msgstr "Amb pèrdua, compatibilitat alta"
+
+#: src/Gui/SettingsDialog/ImageSaveOptionsPage.cpp:212
+#, kde-format
+msgctxt "@info concise WebP format description"
+msgid "Lossy or lossless, fair compatibility"
+msgstr "Amb pèrdua o sense pèrdua, compatibilitat mitjana"
+
+#: src/Gui/SettingsDialog/ImageSaveOptionsPage.cpp:217
+#, kde-format
+msgctxt "@info concise AVIF format description"
+msgid "Lossy or lossless, low compatibility"
+msgstr "Amb pèrdua o sense pèrdua, compatibilitat baixa"
+
+#: src/Gui/SettingsDialog/ImageSaveOptionsPage.cpp:221
+#, kde-format
+msgctxt "@info concise JXL format description"
+msgid "Lossy or lossless, low compatibility"
+msgstr "Amb pèrdua o sense pèrdua, compatibilitat baixa"
+
 #: src/Gui/SettingsDialog/SaveOptionsUtils.h:40
 #, kde-kuit-format
 msgctxt "@info"
@@ -1849,7 +1875,7 @@ msgctxt "Decimal number of seconds"
 msgid " seconds"
 msgstr " segons"
 
-#: src/Gui/SpectacleWindow.cpp:201
+#: src/Gui/SpectacleWindow.cpp:205
 #, kde-format
 msgctxt "@title:window"
 msgid "%1 second"
@@ -1857,19 +1883,19 @@ msgid_plural "%1 seconds"
 msgstr[0] "%1 segon"
 msgstr[1] "%1 segons"
 
-#: src/Gui/SpectacleWindow.cpp:204
+#: src/Gui/SpectacleWindow.cpp:208
 #, kde-format
 msgctxt "@title:window Unsaved Screenshot"
 msgid "Unsaved"
 msgstr "Sense desar"
 
-#: src/Gui/SpectacleWindow.cpp:262 src/Gui/SpectacleWindow.cpp:285
+#: src/Gui/SpectacleWindow.cpp:266 src/Gui/SpectacleWindow.cpp:278
 #, kde-format
 msgctxt "@info"
 msgid "Saving image…"
 msgstr "S'està desant la imatge…"
 
-#: src/Gui/SpectacleWindow.cpp:304
+#: src/Gui/SpectacleWindow.cpp:286
 #, kde-format
 msgctxt "@info"
 msgid "Copying image to the clipboard…"
@@ -1895,7 +1921,7 @@ msgstr "Zoom:"
 msgid "Image Zoom"
 msgstr "Zoom de la imatge"
 
-#: src/Gui/ViewerWindow.cpp:53
+#: src/Gui/ViewerWindow.cpp:57
 #, kde-format
 msgctxt "@info, %1 is the error message"
 msgid "There was a problem sharing the image: %1"
@@ -1955,36 +1981,36 @@ msgstr "Detecció de matemàtiques/equacions"
 msgid "Orientation and Script Detection"
 msgstr "Detecció de l'orientació i del sistema d'escriptura"
 
-#: src/Platforms/ImagePlatformKWin.cpp:129
+#: src/Platforms/ImagePlatformKWin.cpp:128
 #, kde-format
 msgctxt "@info, %1 is the width"
 msgid "Bad width for KWin screenshot: %1"
 msgstr "Amplada incorrecta per a la captura de pantalla del KWin: %1"
 
-#: src/Platforms/ImagePlatformKWin.cpp:134
+#: src/Platforms/ImagePlatformKWin.cpp:133
 #, kde-format
 msgctxt "@info, %1 is the height"
 msgid "Bad height for KWin screenshot: %1"
 msgstr "Altura incorrecta per a la captura de pantalla del KWin: %1"
 
-#: src/Platforms/ImagePlatformKWin.cpp:139
+#: src/Platforms/ImagePlatformKWin.cpp:138
 #, kde-format
 msgctxt "@info, %1 is the stride"
 msgid "Bad stride for KWin screenshot: %1"
 msgstr "Pas incorrecte per a la captura de pantalla del KWin: %1"
 
-#: src/Platforms/ImagePlatformKWin.cpp:146
+#: src/Platforms/ImagePlatformKWin.cpp:145
 #, kde-format
 msgctxt "@info, %1 is a file format like 'png', 'jpg'"
 msgid "Bad format for KWin screenshot: %1"
 msgstr "Format incorrecte per a la captura de pantalla del KWin: %1"
 
-#: src/Platforms/ImagePlatformKWin.cpp:151
+#: src/Platforms/ImagePlatformKWin.cpp:150
 #, kde-format
 msgid "mmap() failed: %1"
 msgstr "Ha fallat el «mmap()»: %1"
 
-#: src/Platforms/ImagePlatformKWin.cpp:273
+#: src/Platforms/ImagePlatformKWin.cpp:257
 #, kde-format
 msgctxt "@info, %1 is an error message"
 msgid ""
@@ -1994,7 +2020,7 @@ msgstr ""
 "La captura de pantalla sol·licitada del KWin ha fallat:\n"
 "%1"
 
-#: src/Platforms/ImagePlatformKWin.cpp:275
+#: src/Platforms/ImagePlatformKWin.cpp:259
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2004,7 +2030,7 @@ msgstr ""
 "Informació potencialment rellevant:\n"
 "%1"
 
-#: src/Platforms/ImagePlatformKWin.cpp:285
+#: src/Platforms/ImagePlatformKWin.cpp:269
 #, kde-format
 msgctxt "@info"
 msgid "Unsupported KWin screenshot type metadata: %1"
@@ -2203,37 +2229,37 @@ msgctxt "@action global shortcut"
 msgid "Launch Spectacle without capturing"
 msgstr "Llança l'Spectacle sense capturar"
 
-#: src/SpectacleCore.cpp:278
+#: src/SpectacleCore.cpp:282
 #, kde-format
 msgctxt "@info"
 msgid "An error occurred while taking a screenshot."
 msgstr "Hi ha hagut un error en prendre una captura de pantalla."
 
-#: src/SpectacleCore.cpp:307
+#: src/SpectacleCore.cpp:311
 #, kde-format
 msgctxt "@info:tooltip title for recording tray icon"
 msgid "Spectacle is Recording with Sound"
 msgstr "L'Spectacle està enregistrant amb so"
 
-#: src/SpectacleCore.cpp:308
+#: src/SpectacleCore.cpp:312
 #, kde-format
 msgctxt "@info:tooltip title for recording tray icon"
 msgid "Spectacle is Recording"
 msgstr "L'Spectacle està enregistrant"
 
-#: src/SpectacleCore.cpp:313
+#: src/SpectacleCore.cpp:317
 #, kde-format
 msgctxt "recording notification title"
 msgid "Spectacle is Recording with Sound"
 msgstr "L'Spectacle està enregistrant amb so"
 
-#: src/SpectacleCore.cpp:314
+#: src/SpectacleCore.cpp:318
 #, kde-format
 msgctxt "recording notification title"
 msgid "Spectacle is Recording"
 msgstr "L'Spectacle està enregistrant"
 
-#: src/SpectacleCore.cpp:340
+#: src/SpectacleCore.cpp:344
 #, kde-format
 msgctxt "recording notification message without shortcut"
 msgid "To finish the recording, click the pulsing red System Tray icon."
@@ -2241,7 +2267,7 @@ msgstr ""
 "Per a acabar l'enregistrament, feu clic a la icona polsant vermella de la "
 "safata del sistema."
 
-#: src/SpectacleCore.cpp:341
+#: src/SpectacleCore.cpp:345
 #, kde-kuit-format
 msgctxt "recording notification message with shortcut"
 msgid ""
@@ -2251,13 +2277,13 @@ msgstr ""
 "Per a acabar l'enregistrament, feu clic a la icona polsant vermella de la "
 "safata del sistema o premeu <shortcut>%1</shortcut>."
 
-#: src/SpectacleCore.cpp:357
+#: src/SpectacleCore.cpp:361
 #, kde-format
 msgctxt "missing webp support notification title"
 msgid "WebP support is missing."
 msgstr "Manca la implementació de WebP."
 
-#: src/SpectacleCore.cpp:358
+#: src/SpectacleCore.cpp:362
 #, kde-format
 msgctxt "missing webp support notification message"
 msgid ""
@@ -2268,25 +2294,25 @@ msgstr ""
 "sistema per a l'Spectacle, i després informeu d'aquest problema "
 "d'empaquetament al vostre distribuïdor."
 
-#: src/SpectacleCore.cpp:394
+#: src/SpectacleCore.cpp:398
 #, kde-format
 msgctxt "recording notification title"
 msgid "Spectacle is Finishing the Recording"
 msgstr "L'Spectacle està finalitzant l'enregistrament"
 
-#: src/SpectacleCore.cpp:395
+#: src/SpectacleCore.cpp:399
 #, kde-format
 msgctxt "recording notification message"
 msgid "Please wait"
 msgstr "Espereu"
 
-#: src/SpectacleCore.cpp:397
+#: src/SpectacleCore.cpp:401
 #, kde-format
 msgctxt "@info:tooltip title for rendering tray icon"
 msgid "Spectacle is Finishing the Recording"
 msgstr "L'Spectacle està finalitzant l'enregistrament"
 
-#: src/SpectacleCore.cpp:399
+#: src/SpectacleCore.cpp:403
 #, kde-format
 msgctxt "@info:tooltip subtitle for rendering tray icon"
 msgid ""
@@ -2296,7 +2322,7 @@ msgstr ""
 "Temps enregistrat: %1\n"
 "Feu clic per a aturar abans l'enregistrament (això farà perdre dades)"
 
-#: src/SpectacleCore.cpp:424
+#: src/SpectacleCore.cpp:428
 #, kde-format
 msgctxt "@info:tooltip subtitle for recording tray icon"
 msgid ""
@@ -2306,13 +2332,13 @@ msgstr ""
 "Temps enregistrat: %1\n"
 "Feu clic per a finalitzar l'enregistrament"
 
-#: src/SpectacleCore.cpp:452
+#: src/SpectacleCore.cpp:456
 #, kde-format
 msgctxt "@info"
 msgid "An error occurred while attempting to record the screen."
 msgstr "Hi ha hagut un error en intentar enregistrar la pantalla."
 
-#: src/SpectacleCore.cpp:501
+#: src/SpectacleCore.cpp:505
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
@@ -2322,7 +2348,7 @@ msgstr ""
 "La captura de pantalla s'ha copiat al porta-retalls i desat com a <link url="
 "\"%1\">%2</link>"
 
-#: src/SpectacleCore.cpp:505
+#: src/SpectacleCore.cpp:509
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
@@ -2332,19 +2358,19 @@ msgstr ""
 "La captura de pantalla s'ha desat com a <link url=\"%1\">%2</link> i la seva "
 "ubicació s'ha copiat al porta-retalls"
 
-#: src/SpectacleCore.cpp:510
+#: src/SpectacleCore.cpp:514
 #, kde-kuit-format
 msgctxt "@info"
 msgid "The screenshot was saved as <link url=\"%1\">%2</link>"
 msgstr "La captura de pantalla s'ha desat com a <link url=\"%1\">%2</link>"
 
-#: src/SpectacleCore.cpp:514
+#: src/SpectacleCore.cpp:518
 #, kde-format
 msgctxt "@info"
 msgid "The screenshot has been copied to the clipboard."
 msgstr "La captura de pantalla s'ha copiat al porta-retalls."
 
-#: src/SpectacleCore.cpp:546
+#: src/SpectacleCore.cpp:550
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
@@ -2354,13 +2380,13 @@ msgstr ""
 "El vídeo s'ha desat com a <link url=\"%1\">%2</link> i la seva ubicació s'ha "
 "copiat al porta-retalls"
 
-#: src/SpectacleCore.cpp:551
+#: src/SpectacleCore.cpp:555
 #, kde-kuit-format
 msgctxt "@info"
 msgid "The video was saved as <link url=\"%1\">%2</link>"
 msgstr "El vídeo s'ha desat com a <link url=\"%1\">%2</link>"
 
-#: src/SpectacleCore.cpp:555
+#: src/SpectacleCore.cpp:559
 #, kde-format
 msgctxt "@info"
 msgid "The video location has been copied to the clipboard."
@@ -2369,153 +2395,169 @@ msgstr "La ubicació del vídeo s'ha copiat al porta-retalls."
 #. i18nc because it doesn't work with the link replacement logic.
 #. Also see https://invent.kde.org/graphics/spectacle/-/merge_requests/432#note_1111125
 #.
-#: src/SpectacleCore.cpp:575
+#: src/SpectacleCore.cpp:579
 #, kde-format
 msgctxt "@info"
 msgid "Code found: %1"
 msgstr "Codi trobat: %1"
 
-#: src/SpectacleCore.cpp:579
+#: src/SpectacleCore.cpp:583
 #, kde-format
 msgctxt "@info"
 msgid "Found QR code with binary content."
 msgstr "S'ha trobat un codi QR amb contingut binari."
 
-#: src/SpectacleCore.cpp:587
+#: src/SpectacleCore.cpp:591
 #, kde-format
 msgctxt "@info"
 msgid "Text extraction failed"
 msgstr "Ha fallat l'extracció de text"
 
-#: src/SpectacleCore.cpp:592
+#: src/SpectacleCore.cpp:596
 #, kde-format
 msgctxt "@info"
 msgid "No text found in the image"
 msgstr "No s'ha trobat cap text a la imatge"
 
-#: src/SpectacleCore.cpp:596
+#: src/SpectacleCore.cpp:600
 #, kde-format
 msgctxt "@info"
 msgid "Text extraction completed"
 msgstr "S'ha completat l'extracció de text"
 
-#: src/SpectacleCore.cpp:604
+#: src/SpectacleCore.cpp:608
 #, kde-format
 msgctxt "@info:notification title"
 msgid "Text Extracted"
 msgstr "Text extret"
 
-#: src/SpectacleCore.cpp:623
+#: src/SpectacleCore.cpp:627
 #, kde-format
 msgctxt "@info The variables are language names, e.g. 'English and German'"
 msgid "%1 and %2"
 msgstr "%1 i %2"
 
-#: src/SpectacleCore.cpp:628
+#: src/SpectacleCore.cpp:632
 #, kde-kuit-format
 msgctxt "@info:notification"
 msgid "Text copied to clipboard.<nl/>Languages used: %1"
 msgstr "Text copiat al porta-retalls.<nl/>Idiomes utilitzats: %1"
 
-#: src/SpectacleCore.cpp:633
+#: src/SpectacleCore.cpp:637
 #, kde-format
 msgctxt "@action:button"
 msgid "Open in Text Editor"
 msgstr "Obre a l'editor de text"
 
-#: src/SpectacleCore.cpp:776
-#, kde-format
-msgctxt "@info"
-msgid "Please select a region before extracting text"
-msgstr "Seleccioneu una regió abans d'extreure text"
-
-#: src/SpectacleCore.cpp:798
+#: src/SpectacleCore.cpp:799
 #, kde-format
 msgctxt "@info"
 msgid "OCR is not available."
 msgstr "L'OCR no és disponible."
 
-#: src/SpectacleCore.cpp:804
+#: src/SpectacleCore.cpp:806
 #, kde-format
 msgctxt "@info"
 msgid "No screenshot available."
 msgstr "No hi ha disponible cap captura de pantalla."
 
-#: src/SpectacleCore.cpp:808
+#: src/SpectacleCore.cpp:810
 #, kde-format
 msgctxt "@info"
 msgid "Extracting text from image..."
 msgstr "S'està extraient text de la imatge..."
 
-#: src/SpectacleCore.cpp:1058
+#: src/SpectacleCore.cpp:1060
 #, kde-format
 msgctxt "@info:shell"
 msgid ""
 "--scaled is only allowed together with -f/--fullscreen and will be ignored"
 msgstr "--scaled només es permet conjuntament amb -f/--fullscreen i s'ignorarà"
 
-#: src/SpectacleCore.cpp:1073
+#: src/SpectacleCore.cpp:1075
 #, kde-format
 msgctxt "@info:shell"
 msgid "%1 is not a valid mode for --record"
 msgstr "%1 no és un mode vàlid per a --record"
 
-#: src/SpectacleCore.cpp:1309
+#: src/SpectacleCore.cpp:1319
 #, kde-format
 msgctxt "%1 is the filename, %2 the path to the save location"
 msgid ""
-"A screenshot was saved as '%1' to '%2' and the file path of the screenshot "
-"has been saved to your clipboard."
+"A screenshot was saved as '%1' to '<a href='%2'>%3</a>' and the file path of "
+"the screenshot has been saved to your clipboard."
 msgstr ""
-"La captura de pantalla s'ha desat com a «%1» a «%2» i el camí al seu fitxer "
-"s'ha copiat al porta-retalls."
+"La captura de pantalla s'ha desat com a «%1» a «<a href='%2'>%3</a>» i el "
+"camí al seu fitxer s'ha copiat al porta-retalls."
 
-#: src/SpectacleCore.cpp:1313
+#: src/SpectacleCore.cpp:1325
 #, kde-format
 msgctxt "%1 is the filename"
-msgid "A screenshot was saved as '%1' to your Pictures folder."
-msgstr "S'ha desat una captura de pantalla com a «%1» a la carpeta Imatges."
+msgid ""
+"A screenshot was saved as '%1' to your <a href='%2'>Pictures</a> folder."
+msgstr ""
+"S'ha desat una captura de pantalla com a «%1» a la carpeta <a "
+"href='%2'>Imatges</a>."
 
-#: src/SpectacleCore.cpp:1316
+#: src/SpectacleCore.cpp:1328
+#, kde-format
+msgctxt "%1 is the filename"
+msgid ""
+"A screenshot was saved as '%1' to your <a href='%2'>Screenshots</a> folder."
+msgstr ""
+"S'ha desat una captura de pantalla com a «%1» a la carpeta <a "
+"href='%2'>Captures de pantalla</a>."
+
+#: src/SpectacleCore.cpp:1333
 #, kde-format
 msgctxt "%1 is the filename, %2 the path to the save location"
-msgid "A screenshot was saved as '%1' to '%2'."
-msgstr "S'ha desat una captura de pantalla com a «%1» a «%2»."
+msgid "A screenshot was saved as '%1' to '<a href='%2'>%3</a>'."
+msgstr "S'ha desat una captura de pantalla com a «%1» a «<a href='%2'>%3</a>»."
 
-#: src/SpectacleCore.cpp:1320
+#: src/SpectacleCore.cpp:1339
 #, kde-format
 msgid "A screenshot was saved to your clipboard."
 msgstr "S'ha desat una captura de pantalla al porta-retalls."
 
-#: src/SpectacleCore.cpp:1325
+#: src/SpectacleCore.cpp:1345
 #, kde-format
 msgctxt "%1 is the filename, %2 the path to the save location"
 msgid ""
-"A recording was saved as '%1' to '%2' and the file path of the recording has "
-"been saved to your clipboard."
+"A recording was saved as '%1' to '<a href='%2'>%3</a>' and the file path of "
+"the recording has been saved to your clipboard."
 msgstr ""
-"L'enregistrament s'ha desat com a «%1» a «%2» i el camí del fitxer "
-"d'enregistrament s'ha desat al porta-retalls."
+"L'enregistrament s'ha desat com a «%1» a «<a href='%2'>%3</a>» i el camí del "
+"fitxer d'enregistrament s'ha desat al porta-retalls."
 
-#: src/SpectacleCore.cpp:1327
+#: src/SpectacleCore.cpp:1351
 #, kde-format
 msgctxt "%1 is the filename"
-msgid "A recording was saved as '%1' to your Videos folder."
-msgstr "S'ha desat un enregistrament com a «%1» a la carpeta Vídeos."
+msgid "A recording was saved as '%1' to your <a href='%2'>Videos</a> folder."
+msgstr ""
+"S'ha desat un enregistrament com a «%1» a la carpeta <a href='%2'>Vídeos</a>."
 
-#: src/SpectacleCore.cpp:1329
+#: src/SpectacleCore.cpp:1354
+#, kde-format
+msgctxt "%1 is the filename"
+msgid ""
+"A recording was saved as '%1' to your <a href='%2'>Screencasts</a> folder."
+msgstr ""
+"S'ha desat un enregistrament com a «%1» a la carpeta <a href='%2'>Vídeos de "
+"captura de pantalla</a>."
+
+#: src/SpectacleCore.cpp:1357
 #, kde-format
 msgctxt "%1 is the filename, %2 the path to the save location"
-msgid "A recording was saved as '%1' to '%2'."
-msgstr "S'ha desat un enregistrament com a «%1» a «%2»."
+msgid "A recording was saved as '%1' to '<a href='%2'>%3</a>'."
+msgstr "S'ha desat un enregistrament com a «%1» a «<a href='%2'>%3</a>»."
 
-#: src/SpectacleCore.cpp:1341
+#: src/SpectacleCore.cpp:1372
 #, kde-format
 msgctxt "Open the screenshot we just saved"
 msgid "Open"
 msgstr "Obre"
 
-#: src/SpectacleCore.cpp:1355
+#: src/SpectacleCore.cpp:1386
 #, kde-format
 msgid "Annotate"
 msgstr "Anotació"
@@ -2543,6 +2585,22 @@ msgstr "WebP animat (millor que GIF)"
 msgctxt "@item:inlistbox Container/encoder"
 msgid "GIF (compatible, but inefficient)"
 msgstr "GIF (compatible, però ineficient)"
+
+#~ msgctxt "%2 font family, %3 font style name, %1 font point size"
+#~ msgid "%2 %3 %1pt"
+#~ msgid_plural "%2 %3 %1pts"
+#~ msgstr[0] "%2 %3 %1pt"
+#~ msgstr[1] "%2 %3 %1pts"
+
+#~ msgctxt "%2 font family %1 font point size"
+#~ msgid "%2 %1pt"
+#~ msgid_plural "%2 %1pts"
+#~ msgstr[0] "%2 %1pt"
+#~ msgstr[1] "%2 %1pts"
+
+#~ msgctxt "@info"
+#~ msgid "Please select a region before extracting text"
+#~ msgstr "Seleccioneu una regió abans d'extreure text"
 
 #~ msgctxt "@info"
 #~ msgid "Could not open file descriptor for reading KWin screenshot."

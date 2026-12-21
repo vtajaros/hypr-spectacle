@@ -5,8 +5,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: spectacle\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-11-25 01:28+0000\n"
-"PO-Revision-Date: 2026-11-19 09:26+0100\n"
+"POT-Creation-Date: 2026-12-16 01:06+0000\n"
+"PO-Revision-Date: 2026-12-11 18:18+0100\n"
 "Last-Translator: Nemanja Hiršl <nemhirsl@gmail.com>\n"
 "Language-Team: Serbian <kde-i18n-sr@kde.org>\n"
 "Language: sr@ijekavianlatin\n"
@@ -558,23 +558,15 @@ msgstr "Font:"
 
 #: src/Gui/AnnotationOptionsToolBarContents.qml:273
 #, kde-format
-msgctxt "%2 font family, %3 font style name, %1 font point size"
-msgid "%2 %3 %1pt"
-msgid_plural "%2 %3 %1pts"
-msgstr[0] "%2 %3 %1 pt"
-msgstr[1] "%2 %3 %1 pt"
-msgstr[2] "%2 %3 %1 pt"
-msgstr[3] "%2 %3 %1 pt"
+msgctxt "%1 font point size %2 font family, %3 font style name"
+msgid "%1pt %2 %3"
+msgstr ""
 
 #: src/Gui/AnnotationOptionsToolBarContents.qml:274
 #, kde-format
-msgctxt "%2 font family %1 font point size"
-msgid "%2 %1pt"
-msgid_plural "%2 %1pts"
-msgstr[0] "%2 %1 pt"
-msgstr[1] "%2 %1 pt"
-msgstr[2] "%2 %1 pt"
-msgstr[3] "%2 %1 pt"
+msgctxt "%1 font point size %2 font family"
+msgid "%1pt %2"
+msgstr ""
 
 #: src/Gui/AnnotationOptionsToolBarContents.qml:286
 #, kde-format
@@ -946,19 +938,19 @@ msgctxt "@action"
 msgid "Help"
 msgstr "Pomoć"
 
-#: src/Gui/InlineMessageList.qml:153
+#: src/Gui/InlineMessageList.qml:147
 #, kde-format
 msgctxt "@action:button"
 msgid "Open Containing Folder"
 msgstr "Otvori obuhvatajuću fasciklu"
 
-#: src/Gui/InlineMessageList.qml:163
+#: src/Gui/InlineMessageList.qml:157
 #, kde-format
 msgctxt "@action:button"
 msgid "Copy to Clipboard"
 msgstr "Kopiraj u klipbord"
 
-#: src/Gui/InlineMessageList.qml:173
+#: src/Gui/InlineMessageList.qml:167
 #, kde-format
 msgctxt "@action:button close inline notification"
 msgid "Close"
@@ -1484,6 +1476,36 @@ msgctxt "Preview of the user configured filename"
 msgid "Preview:"
 msgstr "Pregled:"
 
+#: src/Gui/SettingsDialog/ImageSaveOptionsPage.cpp:203
+#, kde-format
+msgctxt "@info concise PNG format description"
+msgid "Lossless, high compatibility"
+msgstr "Bez gubitaka, visoka saglasnost"
+
+#: src/Gui/SettingsDialog/ImageSaveOptionsPage.cpp:207
+#, kde-format
+msgctxt "@info concise JPEG format description"
+msgid "Lossy, high compatibility"
+msgstr "Sa gubicima, visoka saglasnost"
+
+#: src/Gui/SettingsDialog/ImageSaveOptionsPage.cpp:212
+#, kde-format
+msgctxt "@info concise WebP format description"
+msgid "Lossy or lossless, fair compatibility"
+msgstr "Sa gubicima ili bez njih, umjerena saglasnost"
+
+#: src/Gui/SettingsDialog/ImageSaveOptionsPage.cpp:217
+#, kde-format
+msgctxt "@info concise AVIF format description"
+msgid "Lossy or lossless, low compatibility"
+msgstr "Sa gubicima ili bez njih, niska saglasnost"
+
+#: src/Gui/SettingsDialog/ImageSaveOptionsPage.cpp:221
+#, kde-format
+msgctxt "@info concise JXL format description"
+msgid "Lossy or lossless, low compatibility"
+msgstr "Sa gubicima ili bez njih, niska saglasnost"
+
 #: src/Gui/SettingsDialog/SaveOptionsUtils.h:40
 #, kde-kuit-format
 msgctxt "@info"
@@ -1857,7 +1879,7 @@ msgid " seconds"
 msgstr " sekundi"
 
 # >! Plurals.
-#: src/Gui/SpectacleWindow.cpp:201
+#: src/Gui/SpectacleWindow.cpp:205
 #, kde-format
 msgctxt "@title:window"
 msgid "%1 second"
@@ -1867,24 +1889,23 @@ msgstr[1] "%1 sekunde"
 msgstr[2] "%1 sekundi"
 msgstr[3] "%1 sekunda"
 
-#: src/Gui/SpectacleWindow.cpp:204
+#: src/Gui/SpectacleWindow.cpp:208
 #, kde-format
 msgctxt "@title:window Unsaved Screenshot"
 msgid "Unsaved"
 msgstr "Nesačuvano"
 
-#: src/Gui/SpectacleWindow.cpp:262 src/Gui/SpectacleWindow.cpp:285
+#: src/Gui/SpectacleWindow.cpp:266 src/Gui/SpectacleWindow.cpp:278
 #, kde-format
 msgctxt "@info"
 msgid "Saving image…"
-msgstr ""
+msgstr "Upisujem sliku…"
 
-#: src/Gui/SpectacleWindow.cpp:304
-#, fuzzy, kde-format
-#| msgid "Copy image to clipboard"
+#: src/Gui/SpectacleWindow.cpp:286
+#, kde-format
 msgctxt "@info"
 msgid "Copying image to the clipboard…"
-msgstr "kopiraj sliku u klipbord"
+msgstr "Kopiram sliku u klipbord…"
 
 #: src/Gui/UndoRedoGroup.qml:31
 #, kde-format
@@ -1906,7 +1927,7 @@ msgstr "Uveličanje:"
 msgid "Image Zoom"
 msgstr "Uveličanje slike"
 
-#: src/Gui/ViewerWindow.cpp:53
+#: src/Gui/ViewerWindow.cpp:57
 #, kde-format
 msgctxt "@info, %1 is the error message"
 msgid "There was a problem sharing the image: %1"
@@ -1966,36 +1987,36 @@ msgstr "otkrivanje matematike i jednačina"
 msgid "Orientation and Script Detection"
 msgstr "otkrivanje orijentacije i pisma"
 
-#: src/Platforms/ImagePlatformKWin.cpp:129
+#: src/Platforms/ImagePlatformKWin.cpp:128
 #, kde-format
 msgctxt "@info, %1 is the width"
 msgid "Bad width for KWin screenshot: %1"
 msgstr "Loša širina snimka ekrana iz KWina: %1"
 
-#: src/Platforms/ImagePlatformKWin.cpp:134
+#: src/Platforms/ImagePlatformKWin.cpp:133
 #, kde-format
 msgctxt "@info, %1 is the height"
 msgid "Bad height for KWin screenshot: %1"
 msgstr "Loša visina snimka ekrana iz KWina: %1"
 
-#: src/Platforms/ImagePlatformKWin.cpp:139
+#: src/Platforms/ImagePlatformKWin.cpp:138
 #, kde-format
 msgctxt "@info, %1 is the stride"
 msgid "Bad stride for KWin screenshot: %1"
 msgstr "Loš korak snimka ekrana iz KWina: %1"
 
-#: src/Platforms/ImagePlatformKWin.cpp:146
+#: src/Platforms/ImagePlatformKWin.cpp:145
 #, kde-format
 msgctxt "@info, %1 is a file format like 'png', 'jpg'"
 msgid "Bad format for KWin screenshot: %1"
 msgstr "Loš format snimka ekrana iz KWina: %1"
 
-#: src/Platforms/ImagePlatformKWin.cpp:151
+#: src/Platforms/ImagePlatformKWin.cpp:150
 #, kde-format
 msgid "mmap() failed: %1"
 msgstr "mmap() nije uspjelo: %1"
 
-#: src/Platforms/ImagePlatformKWin.cpp:273
+#: src/Platforms/ImagePlatformKWin.cpp:257
 #, kde-format
 msgctxt "@info, %1 is an error message"
 msgid ""
@@ -2005,7 +2026,7 @@ msgstr ""
 "Zahtjev za snimak ekrana iz KWina nije uspio:\n"
 "%1"
 
-#: src/Platforms/ImagePlatformKWin.cpp:275
+#: src/Platforms/ImagePlatformKWin.cpp:259
 #, kde-format
 msgctxt "@info"
 msgid ""
@@ -2015,7 +2036,7 @@ msgstr ""
 "Možda bitni podaci:\n"
 "%1"
 
-#: src/Platforms/ImagePlatformKWin.cpp:285
+#: src/Platforms/ImagePlatformKWin.cpp:269
 #, kde-format
 msgctxt "@info"
 msgid "Unsupported KWin screenshot type metadata: %1"
@@ -2214,37 +2235,37 @@ msgctxt "@action global shortcut"
 msgid "Launch Spectacle without capturing"
 msgstr "Pokreni Spectacle bez snimanja"
 
-#: src/SpectacleCore.cpp:278
+#: src/SpectacleCore.cpp:282
 #, kde-format
 msgctxt "@info"
 msgid "An error occurred while taking a screenshot."
 msgstr "Došlo je do greške pri hvatanju snimka."
 
-#: src/SpectacleCore.cpp:307
+#: src/SpectacleCore.cpp:311
 #, kde-format
 msgctxt "@info:tooltip title for recording tray icon"
 msgid "Spectacle is Recording with Sound"
 msgstr "Spectacle snima sa zvukom"
 
-#: src/SpectacleCore.cpp:308
+#: src/SpectacleCore.cpp:312
 #, kde-format
 msgctxt "@info:tooltip title for recording tray icon"
 msgid "Spectacle is Recording"
 msgstr "Spectacle snima"
 
-#: src/SpectacleCore.cpp:313
+#: src/SpectacleCore.cpp:317
 #, kde-format
 msgctxt "recording notification title"
 msgid "Spectacle is Recording with Sound"
 msgstr "Spectacle snima sa zvukom"
 
-#: src/SpectacleCore.cpp:314
+#: src/SpectacleCore.cpp:318
 #, kde-format
 msgctxt "recording notification title"
 msgid "Spectacle is Recording"
 msgstr "Spectacle snima"
 
-#: src/SpectacleCore.cpp:340
+#: src/SpectacleCore.cpp:344
 #, kde-format
 msgctxt "recording notification message without shortcut"
 msgid "To finish the recording, click the pulsing red System Tray icon."
@@ -2252,7 +2273,7 @@ msgstr ""
 "Da biste završili snimanje, kliknite na pulsirajuću crvenu ikonicu u "
 "sistemskoj kaseti."
 
-#: src/SpectacleCore.cpp:341
+#: src/SpectacleCore.cpp:345
 #, kde-kuit-format
 msgctxt "recording notification message with shortcut"
 msgid ""
@@ -2262,13 +2283,13 @@ msgstr ""
 "Da biste završili snimanje, kliknite na pulsirajuću crvenu ikonicu u "
 "sistemskoj kaseti ili pritisnite <shortcut>%1</shortcut>."
 
-#: src/SpectacleCore.cpp:357
+#: src/SpectacleCore.cpp:361
 #, kde-format
 msgctxt "missing webp support notification title"
 msgid "WebP support is missing."
 msgstr "Nedostaje podrška za WebP."
 
-#: src/SpectacleCore.cpp:358
+#: src/SpectacleCore.cpp:362
 #, kde-format
 msgctxt "missing webp support notification message"
 msgid ""
@@ -2279,25 +2300,25 @@ msgstr ""
 "sistemskoj kaseti, a zatim prijavite ovaj problem u pakovanju svom "
 "distributeru."
 
-#: src/SpectacleCore.cpp:394
+#: src/SpectacleCore.cpp:398
 #, kde-format
 msgctxt "recording notification title"
 msgid "Spectacle is Finishing the Recording"
 msgstr "Spectacle završava snimanje"
 
-#: src/SpectacleCore.cpp:395
+#: src/SpectacleCore.cpp:399
 #, kde-format
 msgctxt "recording notification message"
 msgid "Please wait"
 msgstr "Sačekajte"
 
-#: src/SpectacleCore.cpp:397
+#: src/SpectacleCore.cpp:401
 #, kde-format
 msgctxt "@info:tooltip title for rendering tray icon"
 msgid "Spectacle is Finishing the Recording"
 msgstr "Spectacle završava snimanje"
 
-#: src/SpectacleCore.cpp:399
+#: src/SpectacleCore.cpp:403
 #, kde-format
 msgctxt "@info:tooltip subtitle for rendering tray icon"
 msgid ""
@@ -2307,7 +2328,7 @@ msgstr ""
 "Snimljeno: %1\n"
 "Kliknite da prekinete renderovanje prije kraja (podaci će biti izgubljeni)"
 
-#: src/SpectacleCore.cpp:424
+#: src/SpectacleCore.cpp:428
 #, kde-format
 msgctxt "@info:tooltip subtitle for recording tray icon"
 msgid ""
@@ -2317,13 +2338,13 @@ msgstr ""
 "Snimljeno: %1\n"
 "Kliknite da završite snimanje"
 
-#: src/SpectacleCore.cpp:452
+#: src/SpectacleCore.cpp:456
 #, kde-format
 msgctxt "@info"
 msgid "An error occurred while attempting to record the screen."
 msgstr "Došlo je do greške pri pokušaju snimanja ekrana."
 
-#: src/SpectacleCore.cpp:501
+#: src/SpectacleCore.cpp:505
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
@@ -2331,7 +2352,7 @@ msgid ""
 "link>"
 msgstr "Snimak je kopiran u klipbord i sačuvan kao <link url=\"%1\">%2</link>"
 
-#: src/SpectacleCore.cpp:505
+#: src/SpectacleCore.cpp:509
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
@@ -2341,19 +2362,19 @@ msgstr ""
 "Snimak je sačuvan kao <link url=\"%1\">%2</link>, a njegova lokacija je "
 "kopirana u klipbord"
 
-#: src/SpectacleCore.cpp:510
+#: src/SpectacleCore.cpp:514
 #, kde-kuit-format
 msgctxt "@info"
 msgid "The screenshot was saved as <link url=\"%1\">%2</link>"
 msgstr "Snimak je sačuvan kao <link url=\"%1\">%2</link>"
 
-#: src/SpectacleCore.cpp:514
+#: src/SpectacleCore.cpp:518
 #, kde-format
 msgctxt "@info"
 msgid "The screenshot has been copied to the clipboard."
 msgstr "Snimak je kopiran u klipbord."
 
-#: src/SpectacleCore.cpp:546
+#: src/SpectacleCore.cpp:550
 #, kde-kuit-format
 msgctxt "@info"
 msgid ""
@@ -2363,13 +2384,13 @@ msgstr ""
 "Video je sačuvan kao <link url=\"%1\">%2</link>, a njegova lokacija je "
 "kopirana u klipbord"
 
-#: src/SpectacleCore.cpp:551
+#: src/SpectacleCore.cpp:555
 #, kde-kuit-format
 msgctxt "@info"
 msgid "The video was saved as <link url=\"%1\">%2</link>"
 msgstr "Video je sačuvan kao <link url=\"%1\">%2</link>"
 
-#: src/SpectacleCore.cpp:555
+#: src/SpectacleCore.cpp:559
 #, kde-format
 msgctxt "@info"
 msgid "The video location has been copied to the clipboard."
@@ -2378,153 +2399,165 @@ msgstr "Lokacija videa je kopirana u klipbord."
 #. i18nc because it doesn't work with the link replacement logic.
 #. Also see https://invent.kde.org/graphics/spectacle/-/merge_requests/432#note_1111125
 #.
-#: src/SpectacleCore.cpp:575
+#: src/SpectacleCore.cpp:579
 #, kde-format
 msgctxt "@info"
 msgid "Code found: %1"
 msgstr "Nađen kod: %1"
 
-#: src/SpectacleCore.cpp:579
+#: src/SpectacleCore.cpp:583
 #, kde-format
 msgctxt "@info"
 msgid "Found QR code with binary content."
 msgstr "Nađen QR kod sa binarnim sadržajem."
 
-#: src/SpectacleCore.cpp:587
+#: src/SpectacleCore.cpp:591
 #, kde-format
 msgctxt "@info"
 msgid "Text extraction failed"
 msgstr "Izvlačenje teksta nije uspjelo"
 
-#: src/SpectacleCore.cpp:592
+#: src/SpectacleCore.cpp:596
 #, kde-format
 msgctxt "@info"
 msgid "No text found in the image"
 msgstr "Na slici nije nađen tekst"
 
-#: src/SpectacleCore.cpp:596
+#: src/SpectacleCore.cpp:600
 #, kde-format
 msgctxt "@info"
 msgid "Text extraction completed"
 msgstr "Izvlačenje teksta je završeno"
 
-#: src/SpectacleCore.cpp:604
+#: src/SpectacleCore.cpp:608
 #, kde-format
 msgctxt "@info:notification title"
 msgid "Text Extracted"
 msgstr "Tekst izvučen"
 
-#: src/SpectacleCore.cpp:623
+#: src/SpectacleCore.cpp:627
 #, kde-format
 msgctxt "@info The variables are language names, e.g. 'English and German'"
 msgid "%1 and %2"
 msgstr "%1 i %2"
 
-#: src/SpectacleCore.cpp:628
+#: src/SpectacleCore.cpp:632
 #, kde-kuit-format
 msgctxt "@info:notification"
 msgid "Text copied to clipboard.<nl/>Languages used: %1"
 msgstr "Tekst je kopiran u klipbord.<nl/>Korišćeni jezici: %1"
 
-#: src/SpectacleCore.cpp:633
+#: src/SpectacleCore.cpp:637
 #, kde-format
 msgctxt "@action:button"
 msgid "Open in Text Editor"
 msgstr "Otvori u uređivaču teksta"
 
-#: src/SpectacleCore.cpp:776
-#, kde-format
-msgctxt "@info"
-msgid "Please select a region before extracting text"
-msgstr "Izaberite oblast prije izvlačenja teksta"
-
-#: src/SpectacleCore.cpp:798
+#: src/SpectacleCore.cpp:799
 #, kde-format
 msgctxt "@info"
 msgid "OCR is not available."
 msgstr "OCR nije dostupan."
 
-#: src/SpectacleCore.cpp:804
+#: src/SpectacleCore.cpp:806
 #, kde-format
 msgctxt "@info"
 msgid "No screenshot available."
 msgstr "Nema dostupnog snimka."
 
-#: src/SpectacleCore.cpp:808
+#: src/SpectacleCore.cpp:810
 #, kde-format
 msgctxt "@info"
 msgid "Extracting text from image..."
 msgstr "Izvlačim tekst iz slike..."
 
-#: src/SpectacleCore.cpp:1058
+#: src/SpectacleCore.cpp:1060
 #, kde-format
 msgctxt "@info:shell"
 msgid ""
 "--scaled is only allowed together with -f/--fullscreen and will be ignored"
 msgstr "--scaled je dozvoljeno samo uz -f/--fullscreen i biće zanemareno"
 
-#: src/SpectacleCore.cpp:1073
+#: src/SpectacleCore.cpp:1075
 #, kde-format
 msgctxt "@info:shell"
 msgid "%1 is not a valid mode for --record"
 msgstr "%1 nije ispravan režim za --record"
 
-#: src/SpectacleCore.cpp:1309
+#: src/SpectacleCore.cpp:1319
 #, kde-format
 msgctxt "%1 is the filename, %2 the path to the save location"
 msgid ""
-"A screenshot was saved as '%1' to '%2' and the file path of the screenshot "
-"has been saved to your clipboard."
+"A screenshot was saved as '%1' to '<a href='%2'>%3</a>' and the file path of "
+"the screenshot has been saved to your clipboard."
 msgstr ""
-"Snimak je sačuvan kao „%1“ u „%2“, a putanja fajla snimka je sačuvana u "
-"klipbord."
+"Snimak je sačuvan kao „%1“ u „<a href='%2'>%3</a>“, a putanja fajla snimka "
+"je sačuvana u klipbord."
 
-#: src/SpectacleCore.cpp:1313
+#: src/SpectacleCore.cpp:1325
 #, kde-format
 msgctxt "%1 is the filename"
-msgid "A screenshot was saved as '%1' to your Pictures folder."
-msgstr "Snimak je sačuvan kao „%1“ u vašoj fascikli slika."
+msgid ""
+"A screenshot was saved as '%1' to your <a href='%2'>Pictures</a> folder."
+msgstr "Snimak je sačuvan kao „%1“ u vašoj fascikli <a href='%2'>slika</a>."
 
-#: src/SpectacleCore.cpp:1316
+#: src/SpectacleCore.cpp:1328
+#, kde-format
+msgctxt "%1 is the filename"
+msgid ""
+"A screenshot was saved as '%1' to your <a href='%2'>Screenshots</a> folder."
+msgstr ""
+"Snimak je sačuvan kao „%1“ u vašoj fascikli <a href='%2'>snimaka ekrana</a>."
+
+#: src/SpectacleCore.cpp:1333
 #, kde-format
 msgctxt "%1 is the filename, %2 the path to the save location"
-msgid "A screenshot was saved as '%1' to '%2'."
-msgstr "Snimak je sačuvan kao „%1“ u „%2“."
+msgid "A screenshot was saved as '%1' to '<a href='%2'>%3</a>'."
+msgstr "Snimak je sačuvan kao „%1“ u „<a href='%2'>%3</a>“."
 
-#: src/SpectacleCore.cpp:1320
+#: src/SpectacleCore.cpp:1339
 #, kde-format
 msgid "A screenshot was saved to your clipboard."
 msgstr "Snimak je sačuvan u klipbord."
 
-#: src/SpectacleCore.cpp:1325
+#: src/SpectacleCore.cpp:1345
 #, kde-format
 msgctxt "%1 is the filename, %2 the path to the save location"
 msgid ""
-"A recording was saved as '%1' to '%2' and the file path of the recording has "
-"been saved to your clipboard."
+"A recording was saved as '%1' to '<a href='%2'>%3</a>' and the file path of "
+"the recording has been saved to your clipboard."
 msgstr ""
-"Snimak je sačuvan kao „%1“ u „%2“, a putanja fajla snimka je sačuvana u "
-"klipbord."
+"Snimak je sačuvan kao „%1“ u „<a href='%2'>%3</a>“, a putanja fajla snimka "
+"je sačuvana u klipbord."
 
-#: src/SpectacleCore.cpp:1327
+#: src/SpectacleCore.cpp:1351
 #, kde-format
 msgctxt "%1 is the filename"
-msgid "A recording was saved as '%1' to your Videos folder."
-msgstr "Snimak je sačuvan kao „%1“ u vašoj fascikli videa."
+msgid "A recording was saved as '%1' to your <a href='%2'>Videos</a> folder."
+msgstr "Snimak je sačuvan kao „%1“ u vašoj fascikli <a href='%2'>videa</a>."
 
-#: src/SpectacleCore.cpp:1329
+#: src/SpectacleCore.cpp:1354
+#, kde-format
+msgctxt "%1 is the filename"
+msgid ""
+"A recording was saved as '%1' to your <a href='%2'>Screencasts</a> folder."
+msgstr ""
+"Snimak je sačuvan kao „%1“ u vašoj fascikli <a href='%2'>video snimaka "
+"ekrana</a>."
+
+#: src/SpectacleCore.cpp:1357
 #, kde-format
 msgctxt "%1 is the filename, %2 the path to the save location"
-msgid "A recording was saved as '%1' to '%2'."
-msgstr "Snimak je sačuvan kao „%1“ u „%2“."
+msgid "A recording was saved as '%1' to '<a href='%2'>%3</a>'."
+msgstr "Snimak je sačuvan kao „%1“ u „<a href='%2'>%3</a>“."
 
-#: src/SpectacleCore.cpp:1341
+#: src/SpectacleCore.cpp:1372
 #, kde-format
 msgctxt "Open the screenshot we just saved"
 msgid "Open"
 msgstr "Otvori"
 
-#: src/SpectacleCore.cpp:1355
+#: src/SpectacleCore.cpp:1386
 #, kde-format
 msgid "Annotate"
 msgstr "Dodaj tumačenja"
@@ -2553,3 +2586,19 @@ msgstr "animirani WebP (bolji od GIF‑a)"
 msgctxt "@item:inlistbox Container/encoder"
 msgid "GIF (compatible, but inefficient)"
 msgstr "format GIF (saglasan, ali neefikasan)"
+
+#~ msgctxt "%2 font family, %3 font style name, %1 font point size"
+#~ msgid "%2 %3 %1pt"
+#~ msgid_plural "%2 %3 %1pts"
+#~ msgstr[0] "%2 %3 %1 pt"
+#~ msgstr[1] "%2 %3 %1 pt"
+#~ msgstr[2] "%2 %3 %1 pt"
+#~ msgstr[3] "%2 %3 %1 pt"
+
+#~ msgctxt "%2 font family %1 font point size"
+#~ msgid "%2 %1pt"
+#~ msgid_plural "%2 %1pts"
+#~ msgstr[0] "%2 %1 pt"
+#~ msgstr[1] "%2 %1 pt"
+#~ msgstr[2] "%2 %1 pt"
+#~ msgstr[3] "%2 %1 pt"
