@@ -8,6 +8,7 @@
 #include "DebugUtils.h"
 #include "ImageMetaData.h"
 #include "settings.h"
+#include "spectacle_debug.h"
 
 #include <QApplication>
 #include <QBuffer>
@@ -25,6 +26,7 @@
 #include <QMimeDatabase>
 #include <QPainter>
 #include <QPrinter>
+#include <QProcess>
 #include <QRandomGenerator>
 #include <QRegularExpression>
 #include <QRegularExpressionMatch>
@@ -937,12 +939,7 @@ void ExportManager::exportImage(ExportManager::Actions actions, QUrl url)
                 }
             }
 
-            // will be deleted for us by the platform's clipboard manager.
-            auto data = new QMimeData();
-            data->setText(url.toLocalFile());
-            QMetaObject::invokeMethod(KSystemClipboard::instance(), [data] {
-                KSystemClipboard::instance()->setMimeData(data, QClipboard::Clipboard);
-            }, Qt::AutoConnection);
+            ExportManager::copyTextToClipboard(url.toLocalFile());
             success = true;
         }
 
@@ -1086,16 +1083,46 @@ void ExportManager::exportVideo(ExportManager::Actions actions, const QUrl &inpu
         // but it was added to solve this feature request:
         // https://bugs.kde.org/show_bug.cgi?id=357423
         || (saved && Settings::clipboardGroup() == Settings::PostScreenshotCopyLocation)) {
-        // will be deleted for us by the platform's clipboard manager.
-        auto data = new QMimeData();
-        data->setText(outputUrl.isLocalFile() ? outputUrl.toLocalFile() : outputUrl.toString());
-        KSystemClipboard::instance()->setMimeData(data, QClipboard::Clipboard);
+        ExportManager::copyTextToClipboard(outputUrl.isLocalFile() ? outputUrl.toLocalFile() : outputUrl.toString());
         copiedPath = true;
     }
 
     if (saved || copiedPath) {
         Q_EMIT videoExported(actions, outputUrl);
     }
+}
+
+void ExportManager::copyTextToClipboard(const QString &text)
+{
+    if (qEnvironmentVariableIsSet("HYPRLAND_INSTANCE_SIGNATURE")) {
+        const QString wlCopy = QStandardPaths::findExecutable(u"wl-copy"_s);
+        if (!wlCopy.isEmpty()) {
+            QProcess process;
+            process.setStandardOutputFile(QProcess::nullDevice());
+            process.setStandardErrorFile(QProcess::nullDevice());
+            process.start(wlCopy, {});
+            if (process.waitForStarted(1000)) {
+                process.write(text.toUtf8());
+                process.closeWriteChannel();
+                if (process.waitForFinished(1000) && process.exitStatus() == QProcess::NormalExit && process.exitCode() == 0) {
+                    return;
+                }
+                qCWarning(SPECTACLE_LOG) << "wl-copy failed, falling back to KSystemClipboard";
+            } else {
+                qCWarning(SPECTACLE_LOG) << "Failed to start wl-copy, falling back to KSystemClipboard";
+            }
+        }
+    }
+
+    // will be deleted for us by the platform's clipboard manager.
+    auto *data = new QMimeData();
+    data->setText(text);
+    QMetaObject::invokeMethod(
+        KSystemClipboard::instance(),
+        [data] {
+            KSystemClipboard::instance()->setMimeData(data, QClipboard::Clipboard);
+        },
+        Qt::AutoConnection);
 }
 
 void ExportManager::doPrint(QPrinter *printer)

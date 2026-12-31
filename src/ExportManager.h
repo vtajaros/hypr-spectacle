@@ -49,6 +49,7 @@ public:
 
     static QString defaultSaveLocation();
     static QString defaultVideoSaveLocation();
+    static void copyTextToClipboard(const QString &text);
     bool isImageSavedNotInTemp() const;
     void setImage(const QImage &image);
     QImage image() const;

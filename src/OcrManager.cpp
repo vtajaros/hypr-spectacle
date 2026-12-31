@@ -6,6 +6,7 @@
  */
 
 #include "OcrManager.h"
+#include "ExportManager.h"
 #include "settings.h"
 #include "spectacle_debug.h"
 
@@ -286,30 +287,7 @@ void OcrManager::handleRecognitionComplete(const QString &text, const QStringLis
         setStatus(OcrStatus::Ready);
 
         if (!text.isEmpty()) {
-            bool copied = false;
-            if (qEnvironmentVariableIsSet("HYPRLAND_INSTANCE_SIGNATURE")) {
-                const QString wlCopy = QStandardPaths::findExecutable(u"wl-copy"_s);
-                if (!wlCopy.isEmpty()) {
-                    auto *process = new QProcess(this);
-                    process->setStandardOutputFile(QProcess::nullDevice());
-                    process->setStandardErrorFile(QProcess::nullDevice());
-                    connect(process, &QProcess::finished, process, &QObject::deleteLater);
-                    connect(process, &QProcess::errorOccurred, process, &QObject::deleteLater);
-                    process->start(wlCopy, {});
-                    if (process->waitForStarted(1000)) {
-                        process->write(text.toUtf8());
-                        process->closeWriteChannel();
-                        copied = true;
-                    } else {
-                        qCWarning(SPECTACLE_LOG) << "Failed to start wl-copy, falling back to KSystemClipboard";
-                    }
-                }
-            }
-            if (!copied) {
-                auto *data = new QMimeData();
-                data->setText(text);
-                KSystemClipboard::instance()->setMimeData(data, QClipboard::Clipboard);
-            }
+            ExportManager::copyTextToClipboard(text);
         }
 
         Q_EMIT textRecognized(text, m_activeLanguages, true);

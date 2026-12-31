@@ -1424,6 +1424,8 @@ void SpectacleCore::doNotify(ScreenCapture type, const ExportManager::Actions &a
                                         saveHighlightHref,
                                         saveDirPath));
         }
+    } else if (type == ScreenCapture::Recording && actions & Action::CopyPath) {
+        notification->setText(i18n("The recording location has been copied to your clipboard."));
     }
 
     if (!saveUrl.isEmpty()) {

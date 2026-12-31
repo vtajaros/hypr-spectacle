@@ -3,6 +3,7 @@
  */
 
 #include "InlineMessageModel.h"
+#include "ExportManager.h"
 
 #include <KIO/JobUiDelegateFactory>
 #include <KIO/OpenFileManagerWindowJob>
@@ -145,11 +146,13 @@ QModelIndexList InlineMessageModel::matchIf(Predicate pred) const
 
 void InlineMessageModel::copyToClipboard(const QVariant &content)
 {
+    if (content.typeId() == QMetaType::QString) {
+        ExportManager::copyTextToClipboard(content.toString());
+        return;
+    }
     auto data = new QMimeData();
     if (content.typeId() == QMetaType::QUrl) {
         data->setUrls({content.toUrl()});
-    } else if (content.typeId() == QMetaType::QString) {
-        data->setText(content.toString());
     } else if (content.typeId() == QMetaType::QByteArray) {
         data->setData(QStringLiteral("application/octet-stream"), content.toByteArray());
     } else {
