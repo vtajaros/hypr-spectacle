@@ -13,6 +13,7 @@
 
 #include <QDebug>
 #include <QDir>
+#include <QFile>
 #include <QFileInfo>
 #include <QGuiApplication>
 #include <QJsonArray>
@@ -224,6 +225,18 @@ VideoPlatformHyprland::~VideoPlatformHyprland()
         }
         m_process->deleteLater();
     }
+    if (m_transcodeProcess) {
+        m_transcodeProcess->disconnect();
+        if (m_transcodeProcess->state() != QProcess::NotRunning) {
+            m_transcodeProcess->kill();
+            m_transcodeProcess->waitForFinished(1000);
+        }
+        m_transcodeProcess->deleteLater();
+    }
+    if (!m_tempCapturePath.isEmpty()) {
+        QFile::remove(m_tempCapturePath);
+        m_tempCapturePath.clear();
+    }
 }
 
 void VideoPlatformHyprland::syncAudioOptionsFromCheckboxes()
@@ -256,7 +269,12 @@ VideoPlatform::RecordingModes VideoPlatformHyprland::supportedRecordingModes() c
 
 VideoPlatform::Formats VideoPlatformHyprland::supportedFormats() const
 {
-    return Format::MP4_H264;
+    Formats formats = Format::MP4_H264 | Format::WebM_VP9;
+    static const bool hasFfmpeg = !QStandardPaths::findExecutable(u"ffmpeg"_s).isEmpty();
+    if (hasFfmpeg) {
+        formats |= Format::WebP | Format::Gif;
+    }
+    return formats;
 }
 
 bool VideoPlatformHyprland::isRecordingAudio() const
@@ -328,7 +346,7 @@ void VideoPlatformHyprland::startRecording(const QUrl &fileUrl, RecordingMode re
         Q_EMIT recordingFailed(i18n("Recording mode is not supported by the Hyprland backend."));
         return;
     }
-    if (m_process || m_startDelayTimer || recordingState() == RecordingState::Recording || recordingState() == RecordingState::Rendering) {
+    if (m_process || m_transcodeProcess || m_startDelayTimer || recordingState() == RecordingState::Recording || recordingState() == RecordingState::Rendering) {
         qWarning() << "VideoPlatformHyprland: Ignoring startRecording because a recording is already active";
         return;
     }
@@ -481,9 +499,14 @@ void VideoPlatformHyprland::startRecording(const QUrl &fileUrl, RecordingMode re
         return;
     }
 
+    Format format = static_cast<Format>(Settings::preferredVideoFormat());
+    if (!supportedFormats().testFlag(format)) {
+        format = Format::MP4_H264;
+        Settings::setPreferredVideoFormat(format);
+    }
+
     QString outputPath;
     if (!fileUrl.isValid()) {
-        Settings::setPreferredVideoFormat(MP4_H264);
         ExportManager::instance()->updateTimestamp();
         const QString filename = ExportManager::formattedFilename(Settings::videoFilenameTemplate(),
                                                                   ExportManager::instance()->timestamp(),
@@ -513,23 +536,27 @@ void VideoPlatformHyprland::startRecording(const QUrl &fileUrl, RecordingMode re
             return;
         }
         outputPath = fileUrl.toLocalFile();
+        const Format pathFormat = formatForPath(outputPath);
+        if (pathFormat != Format::NoFormat && supportedFormats().testFlag(pathFormat)) {
+            format = pathFormat;
+        }
     }
 
     m_startDelayTimer = new QTimer(this);
     m_startDelayTimer->setSingleShot(true);
     m_startDelayTimer->setInterval(150);
     QTimer *delayTimer = m_startDelayTimer;
-    connect(delayTimer, &QTimer::timeout, this, [this, delayTimer, recordingMode, outputPath, targetArgs]() {
+    connect(delayTimer, &QTimer::timeout, this, [this, delayTimer, recordingMode, format, outputPath, targetArgs]() {
         if (m_startDelayTimer == delayTimer) {
             m_startDelayTimer.clear();
         }
         delayTimer->deleteLater();
-        launchRecorder(recordingMode, outputPath, targetArgs);
+        launchRecorder(recordingMode, format, outputPath, targetArgs);
     });
     m_startDelayTimer->start();
 }
 
-void VideoPlatformHyprland::launchRecorder(RecordingMode recordingMode, const QString &outputPath, const QStringList &targetArgs)
+void VideoPlatformHyprland::launchRecorder(RecordingMode recordingMode, Format format, const QString &outputPath, const QStringList &targetArgs)
 {
     const QString wfRecorder = QStandardPaths::findExecutable(u"wf-recorder"_s);
     if (wfRecorder.isEmpty()) {
@@ -538,25 +565,39 @@ void VideoPlatformHyprland::launchRecorder(RecordingMode recordingMode, const QS
     }
 
     m_outputPath = outputPath;
+    m_activeFormat = format;
+    m_tempCapturePath.clear();
     m_stderrBuffer.clear();
 
-    const QString audioSource = resolveAudioSource();
+    const bool needsTranscode = (format == Format::WebP || format == Format::Gif);
+    const QString capturePath = needsTranscode ? (outputPath + u".tmp-capture.mp4"_s) : outputPath;
+    if (needsTranscode) {
+        m_tempCapturePath = capturePath;
+    }
+
+    const QString audioSource = formatSupportsAudio(format) ? resolveAudioSource() : QString();
     m_recordingAudio = !audioSource.isEmpty();
 
-    QStringList args{
-        u"-y"_s,
-        u"-c"_s,
-        u"libx264"_s,
-        u"-x"_s,
-        u"yuv420p"_s,
-        u"-p"_s,
-        u"preset=veryfast"_s,
-    };
+    QStringList args{u"-y"_s};
+    switch (format) {
+    case Format::WebM_VP9:
+        args << u"-c"_s << u"libvpx-vp9"_s << u"-x"_s << u"yuv420p"_s << u"-p"_s << u"deadline=realtime"_s << u"-p"_s << u"cpu-used=6"_s;
+        break;
+    case Format::MP4_H264:
+    case Format::WebP:
+    case Format::Gif:
+    default:
+        args << u"-c"_s << u"libx264"_s << u"-x"_s << u"yuv420p"_s << u"-p"_s << u"preset=veryfast"_s;
+        break;
+    }
     args << targetArgs;
     if (!audioSource.isEmpty()) {
         args << (u"--audio="_s + audioSource);
+        if (format == Format::WebM_VP9) {
+            args << u"-C"_s << u"libopus"_s;
+        }
     }
-    args << u"-f"_s << m_outputPath;
+    args << u"-f"_s << capturePath;
 
     m_process = new QProcess(this);
     QProcess *process = m_process;
@@ -589,20 +630,37 @@ void VideoPlatformHyprland::launchRecorder(RecordingMode recordingMode, const QS
         }
     });
 
-    connect(process, &QProcess::finished, this, [this, process](int exitCode, QProcess::ExitStatus exitStatus) {
+    connect(process, &QProcess::finished, this, [this, process, needsTranscode, format, capturePath](int exitCode, QProcess::ExitStatus exitStatus) {
         if (m_process != process) {
             return;
         }
         m_stderrBuffer.append(QString::fromLocal8Bit(process->readAllStandardError()));
         const QString savedPath = m_outputPath;
         const QString stderrSummary = m_stderrBuffer.trimmed();
-        cleanupRecorder();
 
-        const QFileInfo info(savedPath);
+        if (m_killTimer) {
+            m_killTimer->stop();
+            m_killTimer->deleteLater();
+            m_killTimer.clear();
+        }
+        m_process->disconnect();
+        m_process->deleteLater();
+        m_process.clear();
+        m_recordingAudio = false;
+
+        const QFileInfo info(capturePath);
         if (exitStatus == QProcess::NormalExit && exitCode == 0 && info.exists() && info.size() > 0) {
-            setRecordingState(RecordingState::Finished);
-            Q_EMIT recordingSaved(QUrl::fromLocalFile(savedPath));
+            if (needsTranscode) {
+                startTranscode(format, capturePath, savedPath);
+            } else {
+                setRecordingState(RecordingState::Finished);
+                Q_EMIT recordingSaved(QUrl::fromLocalFile(savedPath));
+            }
         } else {
+            if (!m_tempCapturePath.isEmpty()) {
+                QFile::remove(m_tempCapturePath);
+                m_tempCapturePath.clear();
+            }
             setRecordingState(RecordingState::NotRecording);
             const QString details = stderrSummary.isEmpty() ? i18n("Output file was not created.") : stderrSummary;
             Q_EMIT recordingFailed(i18n("wf-recorder failed (exit code %1): %2", exitCode, details));
@@ -611,6 +669,76 @@ void VideoPlatformHyprland::launchRecorder(RecordingMode recordingMode, const QS
 
     qDebug() << "VideoPlatformHyprland: Starting wf-recorder" << args;
     process->start(wfRecorder, args);
+}
+
+void VideoPlatformHyprland::startTranscode(Format format, const QString &inputPath, const QString &outputPath)
+{
+    const QString ffmpeg = QStandardPaths::findExecutable(u"ffmpeg"_s);
+    if (ffmpeg.isEmpty()) {
+        QFile::remove(inputPath);
+        m_tempCapturePath.clear();
+        setRecordingState(RecordingState::NotRecording);
+        Q_EMIT recordingFailed(i18n("ffmpeg executable not found for %1 conversion.", extensionForFormat(format)));
+        return;
+    }
+
+    setRecordingState(RecordingState::Rendering);
+    m_stderrBuffer.clear();
+
+    QStringList args{u"-y"_s, u"-i"_s, inputPath};
+    if (format == Format::WebP) {
+        args << u"-vcodec"_s << u"libwebp_anim"_s << u"-loop"_s << u"0"_s << u"-preset"_s << u"default"_s << u"-an"_s << u"-vsync"_s << u"0"_s << outputPath;
+    } else {
+        args << u"-vf"_s << u"fps=15,split[s0][s1];[s0]palettegen[p];[s1][p]paletteuse"_s << u"-loop"_s << u"0"_s << outputPath;
+    }
+
+    m_transcodeProcess = new QProcess(this);
+    QProcess *proc = m_transcodeProcess;
+
+    connect(proc, &QProcess::readyReadStandardError, this, [this, proc]() {
+        if (m_transcodeProcess != proc) {
+            return;
+        }
+        m_stderrBuffer.append(QString::fromLocal8Bit(proc->readAllStandardError()));
+    });
+
+    connect(proc, &QProcess::errorOccurred, this, [this, proc, inputPath](QProcess::ProcessError error) {
+        if (m_transcodeProcess != proc) {
+            return;
+        }
+        if (error == QProcess::FailedToStart || proc->state() == QProcess::NotRunning) {
+            const QString msg = m_stderrBuffer.trimmed().isEmpty() ? proc->errorString() : m_stderrBuffer.trimmed();
+            QFile::remove(inputPath);
+            m_tempCapturePath.clear();
+            cleanupRecorder();
+            setRecordingState(RecordingState::NotRecording);
+            Q_EMIT recordingFailed(i18n("Failed to run ffmpeg: %1", msg));
+        }
+    });
+
+    connect(proc, &QProcess::finished, this, [this, proc, inputPath, outputPath](int exitCode, QProcess::ExitStatus exitStatus) {
+        if (m_transcodeProcess != proc) {
+            return;
+        }
+        m_stderrBuffer.append(QString::fromLocal8Bit(proc->readAllStandardError()));
+        const QString stderrSummary = m_stderrBuffer.trimmed();
+        QFile::remove(inputPath);
+        m_tempCapturePath.clear();
+        cleanupRecorder();
+
+        const QFileInfo info(outputPath);
+        if (exitStatus == QProcess::NormalExit && exitCode == 0 && info.exists() && info.size() > 0) {
+            setRecordingState(RecordingState::Finished);
+            Q_EMIT recordingSaved(QUrl::fromLocalFile(outputPath));
+        } else {
+            setRecordingState(RecordingState::NotRecording);
+            const QString details = stderrSummary.isEmpty() ? i18n("Converted output file was not created.") : stderrSummary;
+            Q_EMIT recordingFailed(i18n("ffmpeg conversion failed (exit code %1): %2", exitCode, details));
+        }
+    });
+
+    qDebug() << "VideoPlatformHyprland: Starting ffmpeg transcode" << args;
+    proc->start(ffmpeg, args);
 }
 
 void VideoPlatformHyprland::finishRecording()
@@ -622,6 +750,11 @@ void VideoPlatformHyprland::finishRecording()
         m_recordingAudio = false;
         setRecordingState(RecordingState::NotRecording);
         Q_EMIT recordingCanceled(i18n("Recording canceled."));
+        return;
+    }
+
+    if (m_transcodeProcess && m_transcodeProcess->state() != QProcess::NotRunning) {
+        m_transcodeProcess->kill();
         return;
     }
 
@@ -672,6 +805,15 @@ void VideoPlatformHyprland::cleanupRecorder()
         m_process->disconnect();
         m_process->deleteLater();
         m_process.clear();
+    }
+    if (m_transcodeProcess) {
+        m_transcodeProcess->disconnect();
+        m_transcodeProcess->deleteLater();
+        m_transcodeProcess.clear();
+    }
+    if (!m_tempCapturePath.isEmpty()) {
+        QFile::remove(m_tempCapturePath);
+        m_tempCapturePath.clear();
     }
     m_recordingAudio = false;
 }

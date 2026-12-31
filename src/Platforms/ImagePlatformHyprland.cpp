@@ -11,6 +11,7 @@
 
 #include <QColorSpace>
 #include <QDebug>
+#include <QGuiApplication>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -88,6 +89,11 @@ QRectF ImagePlatformHyprland::MonitorInfo::logicalRect() const
 ImagePlatformHyprland::ImagePlatformHyprland(QObject *parent)
     : ImagePlatform(parent)
 {
+    updateSupportedGrabModes();
+    if (qApp) {
+        connect(qApp, &QGuiApplication::screenAdded, this, &ImagePlatformHyprland::updateSupportedGrabModes);
+        connect(qApp, &QGuiApplication::screenRemoved, this, &ImagePlatformHyprland::updateSupportedGrabModes);
+    }
 }
 
 ImagePlatformHyprland::~ImagePlatformHyprland()
@@ -97,8 +103,21 @@ ImagePlatformHyprland::~ImagePlatformHyprland()
 
 ImagePlatform::GrabModes ImagePlatformHyprland::supportedGrabModes() const
 {
-    return GrabMode::AllScreens | GrabMode::CurrentScreen | GrabMode::ActiveWindow | GrabMode::WindowUnderCursor | GrabMode::AllScreensScaled
-        | GrabMode::PerScreenImageNative;
+    return m_grabModes;
+}
+
+void ImagePlatformHyprland::updateSupportedGrabModes()
+{
+    GrabModes grabModes = GrabMode::AllScreens | GrabMode::ActiveWindow | GrabMode::WindowUnderCursor | GrabMode::PerScreenImageNative;
+
+    if (QGuiApplication::screens().count() > 1) {
+        grabModes |= GrabMode::CurrentScreen | GrabMode::AllScreensScaled;
+    }
+
+    if (m_grabModes != grabModes) {
+        m_grabModes = grabModes;
+        Q_EMIT supportedGrabModesChanged();
+    }
 }
 
 ImagePlatform::ShutterModes ImagePlatformHyprland::supportedShutterModes() const
@@ -196,8 +215,8 @@ std::optional<QList<ImagePlatformHyprland::MonitorInfo>> ImagePlatformHyprland::
         }
 
         if (monitor.transform % 2 != 0) {
-            qWarning() << "ImagePlatformHyprland: Monitor" << monitor.name << "has odd transform" << monitor.transform
-                       << "(rotated 90/270); rotation handling is untested";
+            qDebug() << "ImagePlatformHyprland: Monitor" << monitor.name << "uses rotated transform" << monitor.transform
+                     << "(logical rect:" << monitor.logicalRect() << ")";
         }
 
         monitors.append(monitor);

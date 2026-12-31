@@ -4,7 +4,7 @@
   <p><strong>Native Hyprland port of KDE Spectacle — full screenshot, region overlay, screen recording, PipeWire audio, OCR, annotation, and QR workflows without KWin.</strong></p>
 
   <p>
-    <img src="https://img.shields.io/badge/Spectacle-6.8.80%20(9365556d)-1D99F3.svg?style=flat-square&logo=kde&logoColor=white" alt="KDE Spectacle 6.8.80" />
+    <img src="https://img.shields.io/badge/Spectacle-6.8.80%20(49128ee5)-1D99F3.svg?style=flat-square&logo=kde&logoColor=white" alt="KDE Spectacle 6.8.80" />
     <img src="https://img.shields.io/badge/C%2B%2B-23-00599C.svg?style=flat-square&logo=cplusplus&logoColor=white" alt="C++23" />
     <img src="https://img.shields.io/badge/Qt-6.11%2B%20%2F%20KF6%206.30%2B-41CD52.svg?style=flat-square&logo=qt&logoColor=white" alt="Qt 6.11+ / KF6 6.30+" />
     <img src="https://img.shields.io/badge/Wayland-Hyprland-1793D1.svg?style=flat-square&logo=archlinux&logoColor=white" alt="Hyprland" />
@@ -23,14 +23,14 @@
 
 ---
 
-**`hypr-spectacle`** is a native [Hyprland](https://hyprland.org/) port of [KDE Spectacle](https://apps.kde.org/spectacle/) on branch `hyprland-backend`, synced with upstream KDE Spectacle `6.8.80` (commit `9365556d`).
+**`hypr-spectacle`** is a native [Hyprland](https://hyprland.org/) port of [KDE Spectacle](https://apps.kde.org/spectacle/) on branch `hyprland-backend`, synced with upstream KDE Spectacle `6.8.80` (commit `49128ee5`, including QML component preloading `de1dddaa`).
 
 Instead of requiring KWin's private D-Bus and Wayland protocols (`org.kde.KWin.ScreenShot2` and `zkde_screencast_unstable_v1`), `hypr-spectacle` implements native Hyprland image and video platform backends alongside `LayerShellQt` overlays, fractional-DPR crisp rendering, unified `wl-copy` text clipboard persistence, OCR, and desktop-integration fixes so Spectacle's complete workflow runs natively on Hyprland with zero new shared-library dependencies.
 
 | Pillar | What It Does |
 |---|---|
 | **Native Hyprland Image Backend** | Captures full screen, scaled HiDPI composites, current monitor, active window, window under cursor, and rectangular regions via `hyprctl -j` + `grim`. |
-| **Screen Recording &amp; PipeWire Audio** | Records Screen, Region, or Window to MP4/H.264 via `wf-recorder`, with PipeWire/PulseAudio source selection, tray stop, and `--stop-recording`. |
+| **Screen Recording &amp; PipeWire Audio** | Records Screen, Region, or Window to **MP4/H.264**, **WebM/VP9**, **WebP**, or **GIF** via `wf-recorder` (+ `ffmpeg`), with PipeWire/PulseAudio source selection, tray stop, and `--stop-recording`. |
 | **LayerShell Overlay &amp; Crisp Fractional DPR** | Renders region selection on `LayerShellQt::LayerOverlay` (`spectacle-region`) with DPR-rounded toolbars and crisp non-blurred text on fractional scales. |
 | **OCR, Annotations &amp; QR Scanning** | Built-in Tesseract text extraction, full annotation/blur/pixelate editor (`-E`), and automatic `Prison`/`ZXing` QR &amp; barcode scanning. |
 | **Unified Clipboard &amp; Desktop Integration** | Persists OCR text and copied file paths via `wl-copy`, sends recording `CopyPath` notifications, and populates GTK/Thunar places in Save As dialogs. |
@@ -46,7 +46,7 @@ Instead of requiring KWin's private D-Bus and Wayland protocols (`org.kde.KWin.S
 | **Active Window (`-a`) &amp; Under Cursor (`-u`)** | Working | Captures exact window geometry via `hyprctl` + `grim -g` with title metadata |
 | **Rectangular Region (`-r`)** | Working | Crisp 1:1 `LayerShellQt` `LayerOverlay` with smooth Hyprland fade-out and fractional-DPR text |
 | **Background / Pointer / Delay (`-b`, `-p`, `-d`, `-o`, `-c`, `-C`)** | Working | Passes `-c` to `grim`, supports timed captures and headless saving/copying |
-| **Screen Recording (`-R r`, `-R s`, `-R w`)** | Working | Records Region, Screen, or Window (static geometry) to MP4/H.264 via `wf-recorder` |
+| **Screen Recording (`-R r`, `-R s`, `-R w`)** | Working | Records Region, Screen, or Window (static geometry) to MP4/H.264, WebM/VP9, WebP, or GIF via `wf-recorder` (+ `ffmpeg`) |
 | **Recording Audio (System / Mic)** | Working | PipeWire/Pulse audio capture (`--audio=<source>`) with Settings source selector |
 | **Stop Recording &amp; Notifications** | Working | Pulsing System Tray icon click, repeat record keybind, `--stop-recording`, and `CopyPath` alerts |
 | **Extract Text (OCR)** | Working | Dynamic UI/Export submenu updates + `wl-copy` Wayland persistence + desktop popups |
@@ -63,7 +63,7 @@ flowchart LR
     subgraph Hyprland ["Hyprland & Wayland Session"]
         HCTL["hyprctl -j\nmonitors · cursorpos · clients"]
         GRIM["grim\nPPM Capture"]
-        WFR["wf-recorder + pactl\nMP4/H.264 + PipeWire Audio"]
+        WFR["wf-recorder + ffmpeg + pactl\nMP4 · WebM · WebP · GIF + PipeWire Audio"]
         WLC["wl-copy\nPersistent Text Clipboard"]
         TRAY["StatusNotifier Tray\nQuickshell / Waybar · dunst"]
     end
@@ -99,7 +99,7 @@ flowchart LR
 ### 2. 🎬 Hyprland Screen Recording Backend &amp; PipeWire Audio
 - **Files:** [`src/Platforms/VideoPlatformHyprland.h`](src/Platforms/VideoPlatformHyprland.h), [`src/Platforms/VideoPlatformHyprland.cpp`](src/Platforms/VideoPlatformHyprland.cpp), [`src/Platforms/PlatformLoader.cpp`](src/Platforms/PlatformLoader.cpp), [`src/Gui/SettingsDialog/VideoAudioSourceComboBox.h`](src/Gui/SettingsDialog/VideoAudioSourceComboBox.h), [`src/Gui/SettingsDialog/VideoAudioSourceComboBox.cpp`](src/Gui/SettingsDialog/VideoAudioSourceComboBox.cpp), [`src/Gui/SettingsDialog/VideoSaveOptions.ui`](src/Gui/SettingsDialog/VideoSaveOptions.ui), [`src/Gui/SettingsDialog/VideoSaveOptionsPage.h`](src/Gui/SettingsDialog/VideoSaveOptionsPage.h), [`src/Gui/SettingsDialog/VideoSaveOptionsPage.cpp`](src/Gui/SettingsDialog/VideoSaveOptionsPage.cpp), [`src/Gui/SettingsDialog/spectacle.kcfg`](src/Gui/SettingsDialog/spectacle.kcfg), [`src/CommandLineOptions.h`](src/CommandLineOptions.h), [`src/SpectacleCore.cpp`](src/SpectacleCore.cpp)
 - Automatically selected on Hyprland when `wf-recorder` and `hyprctl` are available; falls back cleanly to `VideoPlatformNull` with `"Install wf-recorder to enable screen recording on Hyprland."` when `wf-recorder` is missing.
-- Supports `Screen` (`-o <monitor>`), `Region` (`-g <inner-even-rect>`), and `Window` (`-g <clamped-even-rect>`) recording to **MP4/H.264** (`-c libx264 -x yuv420p -p preset=veryfast`), normalizing upstream's `DefaultFormat` (`WebM_VP9`) to `MP4_H264`.
+- Supports `Screen` (`-o <monitor>`), `Region` (`-g <inner-even-rect>`), and `Window` (`-g <clamped-even-rect>`) recording to **MP4/H.264** (`-c libx264 -x yuv420p -p preset=veryfast`), **WebM/VP9** (`-c libvpx-vp9` + `libopus` audio), and—when `ffmpeg` is available—animated **WebP** (`libwebp_anim`) and **GIF** (two-pass palettegen/paletteuse transcode during `Rendering`).
 - Delays recorder launch by 150 ms after hiding UI/selection toolbars so overlays do not appear in the first frame, and finalizes MP4s cleanly via `SIGINT` (with a 5 s `SIGKILL` fallback).
 - Adds a persistent `videoAudioSource` setting (`none`, `default-sink-monitor`, `default-source`, or any PipeWire/Pulse source from `pactl list short sources`) exposed via **Audio Source** in **Settings → Video Save Options** and kept in sync with **Options → Record system audio / Record microphone**.
 - Adds `--stop-recording` to CLI options, handles idle `--stop-recording` without opening a window, toggles active recordings off on repeat `-R` calls, and keeps `m_recordingEventLoopLocker` held whenever Screen/Window recording hides windows.
@@ -128,7 +128,7 @@ flowchart LR
 | Component | Packages / Binaries |
 |---|---|
 | **Required (Screenshots)** | `hyprctl` (Hyprland), `grim` |
-| **Screen Recording** | `wf-recorder`, `pactl` (PipeWire/PulseAudio source selection), StatusNotifier tray host (`quickshell`, `waybar`, etc.) |
+| **Screen Recording** | `wf-recorder`, `pactl` (PipeWire/PulseAudio source selection), optional `ffmpeg` (for animated WebP &amp; GIF export), StatusNotifier tray host (`quickshell`, `waybar`, etc.) |
 | **OCR &amp; Text Clipboard** | `tesseract` + language data (e.g. `tesseract-data-eng`), `wl-clipboard` (`wl-copy`) |
 | **Notifications** | `org.freedesktop.Notifications` daemon (e.g. `dunst`, Quickshell notifications) |
 
@@ -218,11 +218,11 @@ Replace any existing keybind invoking system `/usr/bin/spectacle` with `spectacl
 
 - **Window recording:** `wf-recorder` records a fixed geometry rectangle taken from the target window when recording starts and does not follow moved or resized windows.
 - **Cursor visibility in recordings:** `wf-recorder` 0.6.0 always renders the mouse cursor (unchecking *Include mouse pointer* has no effect for recordings).
-- **Video formats:** Only `MP4/H.264` is enabled for `VideoPlatformHyprland`.
-- **Capture flags &amp; rotated outputs:** Window captures ignore `--no-decoration`/`--no-shadow` (Hyprland renders its own decorations/shadows); `OnClick` (`-w`) shutter mode and rotated monitors (`transform % 2 != 0`) are unsupported/untested.
+- **Capture flags:** Window captures ignore `--no-decoration`/`--no-shadow` (Hyprland renders its own decorations/shadows); `OnClick` (`-w`) shutter mode is unsupported.
+- **Simultaneous audio sources:** `wf-recorder` records one audio source at a time (either system audio or microphone, not mixed simultaneously).
 
 ---
 
 ## Upstream &amp; License
 
-Based on [KDE Spectacle](https://invent.kde.org/plasma/spectacle) `6.8.80` (upstream commit `9365556d`). Licensed under `GPL-2.0-or-later` and `LGPL-2.0-or-later` — see [`LICENSES/`](LICENSES/).
+Based on [KDE Spectacle](https://invent.kde.org/plasma/spectacle) `6.8.80` (upstream commit `49128ee5`). Licensed under `GPL-2.0-or-later` and `LGPL-2.0-or-later` — see [`LICENSES/`](LICENSES/).

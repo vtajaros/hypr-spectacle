@@ -75,6 +75,8 @@ private:
     void finishGrabSuccess(const QImage &image);
     void finishGrabFailure(const QString &message);
     void abortActiveGrab();
+    void updateSupportedGrabModes();
 
+    GrabModes m_grabModes;
     QPointer<ActiveGrab> m_activeGrab;
 };

@@ -44,14 +44,18 @@ private:
     static QString resolveAudioSource();
     static bool mkDirPath(const QUrl &fileUrl);
     void syncAudioOptionsFromCheckboxes();
-    void launchRecorder(RecordingMode recordingMode, const QString &outputPath, const QStringList &targetArgs);
+    void launchRecorder(RecordingMode recordingMode, Format format, const QString &outputPath, const QStringList &targetArgs);
+    void startTranscode(Format format, const QString &inputPath, const QString &outputPath);
     void cleanupRecorder();
 
     QPointer<QProcess> m_process;
+    QPointer<QProcess> m_transcodeProcess;
     QPointer<QTimer> m_startDelayTimer;
     QPointer<QTimer> m_killTimer;
     QString m_outputPath;
+    QString m_tempCapturePath;
     QString m_stderrBuffer;
+    Format m_activeFormat = Format::MP4_H264;
     bool m_recordingAudio = false;
     bool m_syncingAudioSettings = false;
 };
